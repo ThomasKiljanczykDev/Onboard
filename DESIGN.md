@@ -60,10 +60,11 @@ Read it before you change either.
   Kotlin's ABI validation and binary-compatibility-validator do not run with AGP 9's built-in Kotlin.
 - The artifacts use no experimental APIs of other libraries.
   detekt's `ForbiddenImport` rule enforces this in `src/main`.
-- The dependency versions are the lowest that work: Compose 1.13, Material 3 1.5, and activity 1.13.
+- The dependency versions are the lowest that work: Compose 1.13.1, Material 3 1.5, and activity 1.13.
   Apps resolve them upward.
-- The Kotlin API and language version is 2.2, and `coreLibrariesVersion` is 2.2.20,
-  so an app on Kotlin 2.2 can consume the artifacts.
+- The Kotlin API and language version is 2.3, and `coreLibrariesVersion` is 2.3.0.
+  Kotlin 2.5 deprecates version 2.2.
+  A Kotlin compiler reads metadata one version ahead, so an app on Kotlin 2.2 can consume the artifacts.
 - Until `1.0.0`, a minor version can change the public API.
 
 ## Resources

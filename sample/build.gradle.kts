@@ -10,7 +10,7 @@ plugins {
 android {
     namespace = "dev.thomas_kiljanczyk.onboard.sample"
     compileSdk {
-        version = release(37) { minorApiLevel = 1 }
+        version = release(37) { minorApiLevel = 2 }
     }
     defaultConfig {
         applicationId = "dev.thomas_kiljanczyk.onboard.sample"
