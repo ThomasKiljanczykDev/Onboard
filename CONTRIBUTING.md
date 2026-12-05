@@ -43,6 +43,6 @@ A maintainer releases a version:
 1. Set `VERSION_NAME` in `gradle.properties` to the new version.
 2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` and add a new empty `## [Unreleased]`.
 3. For a minor version, test the sample with TalkBack and with a keyboard.
-4. Merge the change, then push the tag `onboard-vX.Y.Z`.
+4. Merge the change, then push the tag `vX.Y.Z`.
 5. When the workflow finishes, release the deployment in the Maven Central Portal.
 6. Set `VERSION_NAME` to the next `-SNAPSHOT` version.

@@ -74,11 +74,11 @@ Read it before you change either.
 ## Build and release
 
 - The library is a standalone Gradle build.
-  While it lives in the LyricCast repository, LyricCast includes it with `includeBuild("../onboard")`
-  and explicit dependency substitution.
+  To test an unreleased change in an app, include it with `includeBuild` and substitute the two modules
+  for the Maven coordinates.
 - `com.vanniktech.maven.publish` publishes to Maven Central through the Central Portal.
   The release is manual: the workflow uploads and closes the deployment, and a person releases it.
-- A tag `onboard-vX.Y.Z` starts the release workflow. The tag must match `VERSION_NAME`.
+- A tag `vX.Y.Z` starts the release workflow. The tag must match `VERSION_NAME`.
 - Roborazzi screenshot tests run under Robolectric.
   The references are recorded on macOS. Record them again if CI on Linux reports small differences.
 
