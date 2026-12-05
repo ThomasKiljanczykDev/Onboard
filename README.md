@@ -4,7 +4,7 @@
 [![CI](https://github.com/ThomasKiljanczykDev/Onboard/actions/workflows/ci.yml/badge.svg)](https://github.com/ThomasKiljanczykDev/Onboard/actions/workflows/ci.yml)
 [![API 24+](https://img.shields.io/badge/API-24%2B-brightgreen)](https://developer.android.com/about/versions/nougat)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/thomas)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/thomas.kiljanczyk.dev)
 
 Guided tours and intro carousels for Jetpack Compose on Android.
 
@@ -206,7 +206,7 @@ The animations in this file come from it:
 
 ## Support
 
-If Onboard helps your app, you can [buy me a coffee](https://buymeacoffee.com/thomas).
+If Onboard helps your app, you can [buy me a coffee](https://buymeacoffee.com/thomas.kiljanczyk.dev).
 
 ## Contributing
 
