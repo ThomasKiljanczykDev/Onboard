@@ -4,6 +4,7 @@
 
 1. Open **Actions** → **Release** → **Run workflow** on `main`.
    Tick **dry-run** to see the version and the release notes without publishing.
+   A dry run also runs on other branches.
 2. The workflow does the rest:
    1. It computes the version from the [pull request titles](CONTRIBUTING.md#pull-request-titles)
       merged since the last `v*` tag.
