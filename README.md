@@ -209,7 +209,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Maintainers release with [RELEASING.md](
 ## License
 
 ```text
-Copyright 2026 Tomasz Kiljanczyk
+Copyright 2026 Thomas Kiljanczyk
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
