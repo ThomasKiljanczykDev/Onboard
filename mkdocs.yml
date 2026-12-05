@@ -3,7 +3,7 @@ site_description: Guided tours and intro carousels for Jetpack Compose on Androi
 site_url: https://thomaskiljanczykdev.github.io/Onboard/
 repo_name: ThomasKiljanczykDev/Onboard
 repo_url: https://github.com/ThomasKiljanczykDev/Onboard
-copyright: Copyright 2026 Tomasz Kiljanczyk
+copyright: Copyright 2026 Thomas Kiljanczyk
 exclude_docs: requirements.txt
 
 theme:
