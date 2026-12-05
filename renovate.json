@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "Library floors are raised on purpose, not on every release.",
+      "matchFileNames": ["gradle/libs.versions.toml"],
+      "matchDepNames": [
+        "androidx.compose.ui:ui",
+        "androidx.compose.foundation:foundation",
+        "androidx.compose.material3:material3",
+        "androidx.compose.material3.adaptive:adaptive",
+        "androidx.activity:activity-compose"
+      ],
+      "enabled": false
+    }
+  ]
+}

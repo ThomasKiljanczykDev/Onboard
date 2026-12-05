@@ -1,0 +1,131 @@
+# Onboard detekt configuration.
+#
+# Layered on detekt's defaults (`buildUponDefaultConfig = true`): only deviations appear here.
+# Every relaxed or disabled rule carries a one-line reason. No baseline file.
+#
+# Type resolution is off, so rules that require it never fire.
+
+complexity:
+  CyclomaticComplexMethod:
+    allowedComplexity: 15
+    # A flat `when` dispatch is not complexity worth splitting.
+    ignoreSingleWhenExpression: true
+    # Composable branching is layout, measured by nesting not logic.
+    ignoreAnnotated: [ 'Composable' ]
+  # Combinatorial sweeps in tests nest by design.
+  NestedBlockDepth:
+    excludes: [ '**/test/**', '**/androidTest/**' ]
+  LongMethod:
+    allowedLines: 80
+    # Composables are long by construction, not complex.
+    ignoreAnnotated: [ 'Composable' ]
+  LongParameterList:
+    allowedFunctionParameters: 7
+    allowedConstructorParameters: 8
+    ignoreDefaultParameters: true
+    # State/callback parameter lists are the Compose idiom.
+    ignoreAnnotated: [ 'Composable' ]
+  TooManyFunctions:
+    # Many small composables per file is intended.
+    ignoreAnnotatedFunctions: [ 'Composable', 'Preview' ]
+    ignorePrivate: true
+
+exceptions:
+  # Tests catch-and-assert without rethrowing.
+  SwallowedException:
+    excludes: [ '**/test/**', '**/androidTest/**' ]
+
+naming:
+  # Composables are PascalCase.
+  FunctionNaming:
+    ignoreAnnotated: [ 'Composable' ]
+  # `dev.thomas_kiljanczyk`: the underscore is in the published id.
+  PackageNaming:
+    packagePattern: '[a-z]+(\.[a-z_][A-Za-z0-9_]*)*'
+  # Private top-level Compose constants are camelCase.
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][_A-Z0-9]*|[a-z][A-Za-z0-9]*'
+
+style:
+  MagicNumber:
+    excludes: [ '**/test/**', '**/androidTest/**', '**/*.kts' ]
+    ignoreNumbers: [ '-1', '0', '1', '2', '100' ]
+    ignoreEnums: true
+    ignoreRanges: true
+    ignoreAnnotation: true
+    # Compose states layout as literals (rotations, weights, alphas).
+    ignoreAnnotated: [ 'Composable', 'Preview' ]
+  # Redundant with ktlint>FinalNewline.
+  NewLineAtEndOfFile:
+    active: false
+  ForbiddenComment:
+    comments:
+      - reason: 'Comments should describe the code, not the conversation that produced it.'
+        value: '(?i)(as (requested|discussed)|per (the )?(user|conversation)|phase \d)'
+  # Experimental APIs of other libraries have no binary-compatibility guarantee for consumers.
+  # The pattern matches the marker import that every `@OptIn(Experimental…::class)` needs.
+  ForbiddenImport:
+    excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
+    forbiddenPatterns: '.*\.Experimental[A-Za-z0-9]*'
+  # @Preview composables are tooling entry points, never called.
+  UnusedPrivateFunction:
+    ignoreAnnotated: [ 'Preview' ]
+
+# Compose rule set (io.nlopez.compose.rules). Library API, so the API-shape rules stay on.
+Compose:
+  CompositionLocalAllowlist:
+    # Tour state reaches anchors and menus in any composable below the host.
+    allowedCompositionLocals:
+      - 'LocalTourAnchorRegistry'
+      - 'LocalTourState'
+
+ktlint:
+  code_style: 'android_studio'
+  # These encode the `ktlint_official` layout, which disagrees with the Android Studio formatter.
+  # style>MaxLineLength enforces line length.
+  ArgumentListWrapping:
+    active: false
+  ParameterListWrapping:
+    active: false
+  ParameterWrapping:
+    active: false
+  PropertyWrapping:
+    active: false
+  Wrapping:
+    active: false
+  BinaryExpressionWrapping:
+    active: false
+  StatementWrapping:
+    active: false
+  EnumWrapping:
+    active: false
+  ChainWrapping:
+    active: false
+  MultiLineIfElse:
+    active: false
+  FunctionSignature:
+    active: false
+  ClassSignature:
+    active: false
+  FunctionExpressionBody:
+    active: false
+  FunctionLiteral:
+    active: false
+  # Also disabled in .editorconfig.
+  TrailingCommaOnCallSite:
+    active: false
+  # Also disabled in .editorconfig.
+  TrailingCommaOnDeclarationSite:
+    active: false
+  # `dev.thomas_kiljanczyk` contains an underscore by design.
+  PackageName:
+    active: false
+  # Redundant with style>MaxLineLength.
+  MaximumLineLength:
+    active: false
+
+# House rule set, source in `config/detekt-rules`.
+comments-house:
+  ExcessiveComment:
+    active: true
+    maxLines: 4

@@ -1,0 +1,45 @@
+# EditorConfig: https://editorconfig.org
+# detekt's ktlint wrapper (dev.detekt:detekt-rules-ktlint-wrapper) reads this file.
+# This file is the source of truth for Kotlin formatting.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+max_line_length = 120
+
+[*.{kt,kts}]
+ktlint_code_style = android_studio
+# IDE formatter keys: Reformat Code produces what detekt accepts.
+# No wildcard imports. The import order matches ktlint `import-ordering`.
+ij_kotlin_packages_to_use_import_on_demand = unset
+ij_kotlin_name_count_to_use_star_import = 2147483647
+ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
+ij_kotlin_imports_layout = *,java.**,javax.**,kotlin.**,^
+# The trailing-comma ktlint rules are off below. The IDE must not insert trailing commas either.
+ij_kotlin_allow_trailing_comma = false
+ij_kotlin_allow_trailing_comma_on_call_site = false
+ij_continuation_indent_size = 4
+# ktlint function-naming rejects PascalCase composables.
+# detekt `naming>FunctionNaming` (ignoreAnnotated: Composable) covers the other functions.
+ktlint_function_naming = disabled
+ktlint_standard_function-naming = disabled
+# Trailing commas stay off, matching ij_kotlin_allow_trailing_comma above.
+ktlint_standard_trailing-comma-on-call-site = disabled
+ktlint_standard_trailing-comma-on-declaration-site = disabled
+
+[*.{yml,yaml,json,js,ts,tsx,vue,css,scss,html}]
+indent_size = 2
+
+[*.{xml,gradle}]
+indent_size = 4
+
+[*.md]
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab
