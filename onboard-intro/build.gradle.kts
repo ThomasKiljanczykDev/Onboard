@@ -13,6 +13,7 @@ plugins {
 
 android {
     namespace = "dev.thomas_kiljanczyk.onboard.intro"
+    resourcePrefix = "onboard_intro_"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }

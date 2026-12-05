@@ -1,0 +1,113 @@
+// Signature format: 4.0
+package dev.thomas_kiljanczyk.onboard.tour {
+
+  public final class TourAnchorKt {
+    method public static androidx.compose.ui.Modifier tourAnchor(androidx.compose.ui.Modifier, Object key);
+  }
+
+  @kotlin.jvm.JvmInline public final value class TourCardPosition {
+    field public static final dev.thomas_kiljanczyk.onboard.tour.TourCardPosition.Companion Companion;
+  }
+
+  public static final class TourCardPosition.Companion {
+    property public dev.thomas_kiljanczyk.onboard.tour.TourCardPosition Auto;
+    property public dev.thomas_kiljanczyk.onboard.tour.TourCardPosition Bottom;
+    property public dev.thomas_kiljanczyk.onboard.tour.TourCardPosition Top;
+  }
+
+  @androidx.compose.runtime.Stable public interface TourCardScope {
+    method @InaccessibleFromKotlin public dev.thomas_kiljanczyk.onboard.tour.TourStep getStep();
+    method @InaccessibleFromKotlin public int getStepCount();
+    method @InaccessibleFromKotlin public int getStepIndex();
+    method @InaccessibleFromKotlin public dev.thomas_kiljanczyk.onboard.tour.TourStrings getStrings();
+    method public androidx.compose.ui.Modifier initialFocus(androidx.compose.ui.Modifier);
+    method @InaccessibleFromKotlin public default boolean isLastStep();
+    method public void next();
+    method public void skip();
+    property public default boolean isLastStep;
+    property public abstract dev.thomas_kiljanczyk.onboard.tour.TourStep step;
+    property public abstract int stepCount;
+    property public abstract int stepIndex;
+    property public abstract dev.thomas_kiljanczyk.onboard.tour.TourStrings strings;
+  }
+
+  public final class TourCardScopeKt {
+    method @KotlinOnly @androidx.compose.runtime.Composable public static void TourCard(dev.thomas_kiljanczyk.onboard.tour.TourCardScope, optional androidx.compose.ui.Modifier modifier);
+  }
+
+  public final class TourDefaults {
+    method @KotlinOnly @androidx.compose.runtime.Composable public androidx.compose.ui.graphics.Color scrimColor();
+    method @KotlinOnly @androidx.compose.runtime.Composable public dev.thomas_kiljanczyk.onboard.tour.TourStrings strings();
+    property public androidx.compose.ui.unit.Dp CardGap;
+    property public androidx.compose.ui.unit.Dp CardMaxWidth;
+    property public androidx.compose.ui.unit.Dp SpotlightCornerRadius;
+    property public androidx.compose.ui.unit.Dp SpotlightPadding;
+    field public static final dev.thomas_kiljanczyk.onboard.tour.TourDefaults INSTANCE;
+  }
+
+  public final class TourHostKt {
+    method @KotlinOnly @androidx.compose.runtime.Composable public static void TourHost(dev.thomas_kiljanczyk.onboard.tour.TourState state, optional androidx.compose.ui.Modifier modifier, optional kotlin.jvm.functions.Function1<java.lang.Boolean,kotlin.Unit> onFinish, optional androidx.compose.ui.graphics.Color scrimColor, optional dev.thomas_kiljanczyk.onboard.tour.TourStrings strings, optional kotlin.jvm.functions.Function1<dev.thomas_kiljanczyk.onboard.tour.TourCardScope,kotlin.Unit> card, kotlin.jvm.functions.Function0<kotlin.Unit> content);
+  }
+
+  public final class TourSpotlightKt {
+    method @KotlinOnly public static androidx.compose.ui.Modifier tourSpotlight(androidx.compose.ui.Modifier, Object key, androidx.compose.ui.graphics.Color color, optional androidx.compose.ui.graphics.Shape shape);
+  }
+
+  @androidx.compose.runtime.Stable public final class TourState {
+    ctor public TourState();
+    ctor public TourState(optional java.util.List<dev.thomas_kiljanczyk.onboard.tour.TourStep> steps);
+    method @InaccessibleFromKotlin public int getCurrentIndex();
+    method @InaccessibleFromKotlin public dev.thomas_kiljanczyk.onboard.tour.TourStep? getCurrentStep();
+    method @InaccessibleFromKotlin public java.util.List<dev.thomas_kiljanczyk.onboard.tour.TourStep> getSteps();
+    method @InaccessibleFromKotlin public boolean isRunning();
+    method public void next();
+    method @InaccessibleFromKotlin public void setSteps(java.util.List<dev.thomas_kiljanczyk.onboard.tour.TourStep>);
+    method public void skip();
+    method public void start(optional int index);
+    property public int currentIndex;
+    property public dev.thomas_kiljanczyk.onboard.tour.TourStep? currentStep;
+    property public boolean isRunning;
+    property public java.util.List<dev.thomas_kiljanczyk.onboard.tour.TourStep> steps;
+  }
+
+  public final class TourStateKt {
+    method @InaccessibleFromKotlin public static androidx.compose.runtime.CompositionLocal<dev.thomas_kiljanczyk.onboard.tour.TourState?> getLocalTourState();
+    method @KotlinOnly @androidx.compose.runtime.Composable public static dev.thomas_kiljanczyk.onboard.tour.TourState rememberTourState(java.util.List<dev.thomas_kiljanczyk.onboard.tour.TourStep> steps);
+    property public static androidx.compose.runtime.CompositionLocal<dev.thomas_kiljanczyk.onboard.tour.TourState?> LocalTourState;
+  }
+
+  @androidx.compose.runtime.Immutable public final class TourStep {
+    ctor @KotlinOnly public TourStep(Object key, optional Object? anchor, optional boolean keepWhenAnchorMissing, optional boolean anchorInPopup, optional dev.thomas_kiljanczyk.onboard.tour.TourCardPosition cardPosition, optional kotlin.jvm.functions.Function0<kotlin.Unit> onEnter, kotlin.jvm.functions.Function0<kotlin.Unit> title, kotlin.jvm.functions.Function0<kotlin.Unit> body);
+    method @InaccessibleFromKotlin public Object? getAnchor();
+    method @InaccessibleFromKotlin public boolean getAnchorInPopup();
+    method @InaccessibleFromKotlin public kotlin.jvm.functions.Function0<kotlin.Unit> getBody();
+    method @InaccessibleFromKotlin public boolean getKeepWhenAnchorMissing();
+    method @InaccessibleFromKotlin public Object getKey();
+    method @InaccessibleFromKotlin public kotlin.jvm.functions.Function0<kotlin.Unit> getOnEnter();
+    method @InaccessibleFromKotlin public kotlin.jvm.functions.Function0<kotlin.Unit> getTitle();
+    property public Object? anchor;
+    property public boolean anchorInPopup;
+    property public kotlin.jvm.functions.Function0<kotlin.Unit> body;
+    property public dev.thomas_kiljanczyk.onboard.tour.TourCardPosition cardPosition;
+    property public boolean keepWhenAnchorMissing;
+    property public Object key;
+    property public kotlin.jvm.functions.Function0<kotlin.Unit> onEnter;
+    property public kotlin.jvm.functions.Function0<kotlin.Unit> title;
+  }
+
+  @androidx.compose.runtime.Immutable public final class TourStrings {
+    ctor public TourStrings(String next, String done, String skip, kotlin.jvm.functions.Function2<? super java.lang.Integer,? super java.lang.Integer,java.lang.String> stepCounter, kotlin.jvm.functions.Function2<? super java.lang.Integer,? super java.lang.Integer,java.lang.String> stepAnnouncement);
+    method @InaccessibleFromKotlin public String getDone();
+    method @InaccessibleFromKotlin public String getNext();
+    method @InaccessibleFromKotlin public String getSkip();
+    method @InaccessibleFromKotlin public kotlin.jvm.functions.Function2<java.lang.Integer,java.lang.Integer,java.lang.String> getStepAnnouncement();
+    method @InaccessibleFromKotlin public kotlin.jvm.functions.Function2<java.lang.Integer,java.lang.Integer,java.lang.String> getStepCounter();
+    property public String done;
+    property public String next;
+    property public String skip;
+    property public kotlin.jvm.functions.Function2<java.lang.Integer,java.lang.Integer,java.lang.String> stepAnnouncement;
+    property public kotlin.jvm.functions.Function2<java.lang.Integer,java.lang.Integer,java.lang.String> stepCounter;
+  }
+
+}
+

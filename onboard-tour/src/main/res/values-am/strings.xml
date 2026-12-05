@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboard_tour_next">ቀጣይ</string>
+    <string name="onboard_tour_done">ተጠናቀቀ</string>
+    <string name="onboard_tour_skip">ዝለል</string>
+    <string name="onboard_tour_step_counter">%1$d ከ%2$d</string>
+    <string name="onboard_tour_step_announcement">ደረጃ %1$d ከ%2$d</string>
+</resources>

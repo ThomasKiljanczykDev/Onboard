@@ -65,8 +65,11 @@ style:
   # Experimental APIs of other libraries have no binary-compatibility guarantee for consumers.
   # The pattern matches the marker import that every `@OptIn(Experimental…::class)` needs.
   ForbiddenImport:
+    active: true
     excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
-    forbiddenPatterns: '.*\.Experimental[A-Za-z0-9]*'
+    forbiddenImports:
+      - value: '*.Experimental*'
+        reason: 'Experimental APIs of other libraries have no binary-compatibility guarantee for consumers.'
   # @Preview composables are tooling entry points, never called.
   UnusedPrivateFunction:
     ignoreAnnotated: [ 'Preview' ]
@@ -76,8 +79,7 @@ Compose:
   CompositionLocalAllowlist:
     # Tour state reaches anchors and menus in any composable below the host.
     allowedCompositionLocals:
-      - 'LocalTourAnchorRegistry'
-      - 'LocalTourState'
+      - 'LocalTourStateProvider'
 
 ktlint:
   code_style: 'android_studio'

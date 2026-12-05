@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboard_tour_next">下一步</string>
+    <string name="onboard_tour_done">完成</string>
+    <string name="onboard_tour_skip">跳过</string>
+    <string name="onboard_tour_step_counter">第 %1$d 步，共 %2$d 步</string>
+    <string name="onboard_tour_step_announcement">第 %1$d 步，共 %2$d 步</string>
+</resources>

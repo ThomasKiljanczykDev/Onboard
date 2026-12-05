@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboard_tour_next">Tiếp</string>
+    <string name="onboard_tour_done">Xong</string>
+    <string name="onboard_tour_skip">Bỏ qua</string>
+    <string name="onboard_tour_step_counter">%1$d trên %2$d</string>
+    <string name="onboard_tour_step_announcement">Bước %1$d trên %2$d</string>
+</resources>

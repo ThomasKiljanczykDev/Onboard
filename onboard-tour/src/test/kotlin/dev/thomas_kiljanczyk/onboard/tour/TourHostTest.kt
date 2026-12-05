@@ -1,0 +1,343 @@
+package dev.thomas_kiljanczyk.onboard.tour
+
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.unit.dp
+import com.google.common.truth.Truth.assertThat
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class TourHostTest {
+
+    @get:Rule
+    val composeTestRule = createComposeRule()
+
+    private val finishes = mutableListOf<Boolean>()
+    private val entered = mutableListOf<Any>()
+
+    private fun step(
+        key: Any,
+        anchor: Any? = key,
+        keepWhenAnchorMissing: Boolean = false,
+        anchorInPopup: Boolean = false
+    ) = TourStep(
+        key = key,
+        anchor = anchor,
+        keepWhenAnchorMissing = keepWhenAnchorMissing,
+        anchorInPopup = anchorInPopup,
+        onEnter = { entered += key },
+        title = { Text("Title $key") },
+        body = { Text("Body $key") }
+    )
+
+    private fun setContent(state: TourState, content: @Composable () -> Unit) {
+        composeTestRule.setContent {
+            MaterialTheme {
+                TourHost(state = state, onFinish = { finishes += it }, content = content)
+            }
+        }
+    }
+
+    @Composable
+    private fun Anchor(key: Any) {
+        Box(Modifier.size(48.dp).tourAnchor(key))
+    }
+
+    private fun running(vararg steps: TourStep, index: Int = 0) = TourState(steps.toList()).apply { start(index) }
+
+    @Test
+    fun `a state that is not running shows only the content`() {
+        setContent(TourState(listOf(step(A)))) { Text(BEHIND) }
+
+        composeTestRule.onNodeWithText(BEHIND).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Title $A").assertDoesNotExist()
+    }
+
+    @Test
+    fun `an anchored step shows its title, body and counter`() {
+        setContent(running(step(A), step(B), step(C))) { Anchor(A) }
+
+        composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Body $A").assertIsDisplayed()
+        composeTestRule.onNodeWithText("1 of 3").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Next").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Skip").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the last step offers Done instead of Next`() {
+        setContent(running(step(A), step(B), index = 1)) { Anchor(B) }
+
+        composeTestRule.onNodeWithText("2 of 2").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Done").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Next").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Next advances and Done finishes as completed`() {
+        val state = running(step(A), step(B))
+        setContent(state) {
+            Column {
+                Anchor(A)
+                Anchor(B)
+            }
+        }
+
+        composeTestRule.onNodeWithText("Next").performClick()
+        assertThat(state.currentIndex).isEqualTo(1)
+
+        composeTestRule.onNodeWithText("Done").performClick()
+        assertThat(state.isRunning).isFalse()
+        assertThat(finishes).containsExactly(true)
+    }
+
+    @Test
+    fun `Skip finishes as not completed`() {
+        val state = running(step(A), step(B))
+        setContent(state) { Anchor(A) }
+
+        composeTestRule.onNodeWithText("Skip").performClick()
+
+        assertThat(state.isRunning).isFalse()
+        assertThat(finishes).containsExactly(false)
+        composeTestRule.onNodeWithText("Title $A").assertDoesNotExist()
+    }
+
+    @Test
+    fun `each step is entered once when it becomes current`() {
+        val state = running(step(A), step(B))
+        setContent(state) {
+            Column {
+                Anchor(A)
+                Anchor(B)
+            }
+        }
+
+        composeTestRule.onNodeWithText("Next").performClick()
+        composeTestRule.waitForIdle()
+
+        assertThat(entered).containsExactly(A, B).inOrder()
+    }
+
+    @Test
+    fun `an active step hides the content from accessibility services`() {
+        val state = running(step(A))
+        setContent(state) {
+            Column {
+                Text(BEHIND)
+                Anchor(A)
+            }
+        }
+
+        composeTestRule.onNodeWithText(BEHIND).assertDoesNotExist()
+
+        state.skip()
+
+        composeTestRule.onNodeWithText(BEHIND).assertIsDisplayed()
+    }
+
+    @Test
+    fun `an active step swallows touches meant for the content`() {
+        var contentClicks = 0
+        val state = TourState(listOf(step(A, anchor = null)))
+        setContent(state) { Box(Modifier.fillMaxSize().clickable { contentClicks++ }) }
+        val corner = Offset(10f, 10f)
+
+        composeTestRule.onRoot().performTouchInput { click(corner) }
+        assertThat(contentClicks).isEqualTo(1)
+
+        state.start()
+        composeTestRule.waitForIdle()
+        composeTestRule.onRoot().performTouchInput { click(corner) }
+
+        assertThat(contentClicks).isEqualTo(1)
+    }
+
+    @Test
+    fun `an anchorless step shows a card`() {
+        setContent(running(step(A, anchor = null))) { }
+
+        composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a missing anchor skips the step after the settle delay`() {
+        composeTestRule.mainClock.autoAdvance = false
+        val state = running(step(A), step(B, anchor = null))
+        setContent(state) { }
+
+        composeTestRule.mainClock.advanceTimeBy(300)
+        assertThat(state.currentIndex).isEqualTo(0)
+        composeTestRule.onNodeWithText("Title $A").assertDoesNotExist()
+
+        composeTestRule.mainClock.advanceTimeBy(100)
+        assertThat(state.currentIndex).isEqualTo(1)
+    }
+
+    @Test
+    fun `an anchor that appears within the settle delay keeps the step`() {
+        composeTestRule.mainClock.autoAdvance = false
+        var anchorShown by mutableStateOf(false)
+        val state = running(step(A))
+        setContent(state) { if (anchorShown) Anchor(A) }
+
+        composeTestRule.mainClock.advanceTimeBy(200)
+        anchorShown = true
+        // A paused mainClock does not apply test-thread state writes before it runs frames.
+        Snapshot.sendApplyNotifications()
+        composeTestRule.mainClock.advanceTimeBy(1_000)
+
+        assertThat(state.currentIndex).isEqualTo(0)
+        composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+    }
+
+    @Test
+    fun `keepWhenAnchorMissing shows the card without its anchor`() {
+        composeTestRule.mainClock.autoAdvance = false
+        val state = running(step(A, keepWhenAnchorMissing = true))
+        setContent(state) { }
+
+        composeTestRule.mainClock.advanceTimeBy(1_000)
+
+        assertThat(state.currentIndex).isEqualTo(0)
+        composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+    }
+
+    @Test
+    fun `an anchor below the fold is scrolled into view`() {
+        lateinit var scrollState: ScrollState
+        val state = TourState(listOf(step(A)))
+        setContent(state) {
+            scrollState = rememberScrollState()
+            Column(Modifier.fillMaxSize().verticalScroll(scrollState)) {
+                Spacer(Modifier.height(3_000.dp))
+                Anchor(A)
+            }
+        }
+        assertThat(scrollState.value).isEqualTo(0)
+
+        state.start()
+        composeTestRule.waitForIdle()
+
+        assertThat(scrollState.value).isGreaterThan(0)
+        composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+    }
+
+    @Test
+    fun `the current step is provided to the content`() {
+        var currentAnchor: Any? = null
+        val state = running(step(A), step(B))
+        setContent(state) {
+            currentAnchor = LocalTourState.current?.currentStep?.anchor
+            Column {
+                Anchor(A)
+                Anchor(B)
+            }
+        }
+        assertThat(currentAnchor).isEqualTo(A)
+
+        state.next()
+        composeTestRule.waitForIdle()
+
+        assertThat(currentAnchor).isEqualTo(B)
+    }
+
+    @Test
+    fun `an anchor inside a popup menu keeps the step`() {
+        val state = running(step(A, anchorInPopup = true))
+        setContent(state) {
+            Box {
+                DropdownMenu(expanded = true, onDismissRequest = {}) {
+                    DropdownMenuItem(
+                        text = { Text(MENU_ITEM) },
+                        onClick = {},
+                        modifier = Modifier
+                            .tourAnchor(A)
+                            .tourSpotlight(A, Color.Yellow)
+                    )
+                }
+            }
+        }
+        composeTestRule.mainClock.advanceTimeBy(1_000)
+
+        assertThat(state.currentIndex).isEqualTo(0)
+        assertThat(state.anchors[A]).isNotNull()
+        composeTestRule.onNodeWithText(MENU_ITEM).assertIsDisplayed()
+        composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+    }
+
+    @Test
+    fun `Next takes keyboard focus when a step appears`() {
+        setContent(running(step(A), step(B))) { Anchor(A) }
+
+        composeTestRule.onNode(hasText("Next") and hasClickAction()).assertIsFocused()
+    }
+
+    @Test
+    fun `Escape skips the tour`() {
+        val state = running(step(A), step(B))
+        setContent(state) { Anchor(A) }
+
+        composeTestRule.onNode(hasText("Next") and hasClickAction()).performKeyInput { pressKey(Key.Escape) }
+
+        assertThat(state.isRunning).isFalse()
+        assertThat(finishes).containsExactly(false)
+    }
+
+    @Test
+    fun `the overlay announces the step as a pane title`() {
+        setContent(running(step(A), step(B), index = 1)) { Anchor(B) }
+
+        composeTestRule
+            .onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Step 2 of 2"))
+            .assertExists()
+    }
+
+    private companion object {
+        const val A = "a"
+        const val B = "b"
+        const val C = "c"
+        const val BEHIND = "Behind the overlay"
+        const val MENU_ITEM = "Import"
+    }
+}

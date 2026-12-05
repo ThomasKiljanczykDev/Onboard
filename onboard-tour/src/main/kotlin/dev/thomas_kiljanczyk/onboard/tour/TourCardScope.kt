@@ -1,0 +1,99 @@
+package dev.thomas_kiljanczyk.onboard.tour
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Stable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+
+/** What a tour card can read and do. [TourHost] provides it to its `card` slot. */
+@Stable
+public interface TourCardScope {
+    public val step: TourStep
+
+    /** Zero-based index of [step]. */
+    public val stepIndex: Int
+
+    public val stepCount: Int
+
+    public val isLastStep: Boolean get() = stepIndex >= stepCount - 1
+
+    public val strings: TourStrings
+
+    /** Advances the tour. Finishes it on the last step. */
+    public fun next()
+
+    /** Finishes the tour early. */
+    public fun skip()
+
+    /** Marks the control that takes keyboard focus when the step appears. Use it on one control. */
+    public fun Modifier.initialFocus(): Modifier
+}
+
+/**
+ * The default tour card: [TourStep.title], [TourStep.body], a step counter, and Skip and Next buttons.
+ * Next reads Done on the last step and takes the initial keyboard focus.
+ * The content scrolls when it is taller than the space available.
+ */
+@Composable
+public fun TourCardScope.TourCard(modifier: Modifier = Modifier) {
+    ElevatedCard(modifier) {
+        Column(
+            Modifier
+                .verticalScroll(rememberScrollState())
+                .padding(20.dp)
+        ) {
+            Box(Modifier.semantics { heading() }) {
+                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                    ProvideTextStyle(MaterialTheme.typography.titleMedium) { step.title() }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
+                ProvideTextStyle(MaterialTheme.typography.bodyMedium) { step.body() }
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = strings.stepCounter(stepIndex + 1, stepCount),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = ::skip) {
+                        Text(strings.skip)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Button(onClick = ::next, modifier = Modifier.initialFocus()) {
+                        Text(if (isLastStep) strings.done else strings.next)
+                    }
+                }
+            }
+        }
+    }
+}
