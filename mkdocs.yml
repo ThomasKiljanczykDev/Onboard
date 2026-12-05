@@ -1,0 +1,42 @@
+site_name: Onboard
+site_description: Guided tours and intro carousels for Jetpack Compose on Android
+site_url: https://thomaskiljanczykdev.github.io/Onboard/
+repo_name: ThomasKiljanczykDev/Onboard
+repo_url: https://github.com/ThomasKiljanczykDev/Onboard
+copyright: Copyright 2026 Tomasz Kiljanczyk
+exclude_docs: requirements.txt
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+    - search.highlight
+  palette:
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - github-callouts
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - tables
+  - toc:
+      permalink: true
+
+# .github/scripts/build-docs.sh generates every page except the images.
+nav:
+  - Overview: index.md
+  - API reference: api/index.html
+  - Design: design.md
+  - Changelog: changelog.md
+  - Contributing: contributing.md

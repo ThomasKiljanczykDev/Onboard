@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
+import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.junit.Rule
 import org.junit.Test
@@ -29,6 +30,9 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = RobolectricDeviceQualifiers.MediumPhone)
 class TourScreenshotTest {
+
+    // Linux and macOS anti-alias curved edges differently: up to 0.04% of pixels.
+    private val options = RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.0005f))
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -76,7 +80,7 @@ class TourScreenshotTest {
             }
         }
 
-        captureScreenRoboImage()
+        captureScreenRoboImage(roborazziOptions = options)
     }
 
     @Test
@@ -87,14 +91,14 @@ class TourScreenshotTest {
             }
         }
 
-        captureScreenRoboImage()
+        captureScreenRoboImage(roborazziOptions = options)
     }
 
     @Test
     fun tourCardWithoutAnchor() {
         setTour(anchor = null) { }
 
-        captureScreenRoboImage()
+        captureScreenRoboImage(roborazziOptions = options)
     }
 
     @Test
@@ -118,7 +122,7 @@ class TourScreenshotTest {
             }
         }
 
-        captureScreenRoboImage()
+        captureScreenRoboImage(roborazziOptions = options)
     }
 
     private companion object {
