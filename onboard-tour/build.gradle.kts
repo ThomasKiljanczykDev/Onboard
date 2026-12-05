@@ -44,6 +44,13 @@ kotlin {
     }
 }
 
+dokka {
+    moduleName.set("onboard-tour")
+    dokkaSourceSets.configureEach {
+        includes.from("Module.md")
+    }
+}
+
 roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }

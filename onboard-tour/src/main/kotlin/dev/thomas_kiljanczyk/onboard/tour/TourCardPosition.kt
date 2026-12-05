@@ -13,6 +13,7 @@ public value class TourCardPosition private constructor(private val value: Int) 
         else -> "Auto"
     }
 
+    /** The available positions. */
     public companion object {
         /** Beside the anchor: below it when there is room, otherwise above. */
         public val Auto: TourCardPosition = TourCardPosition(0)

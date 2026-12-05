@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Onboard sample</string>
+    <string name="notes">Notes</string>
+    <string name="search">Search</string>
+    <string name="more_options">More options</string>
+    <string name="new_note">New note</string>
+    <string name="settings">Settings</string>
+    <string name="replay_tour">Replay tour</string>
+    <string name="replay_intro">Replay intro</string>
+
+    <string name="intro_welcome_title">Welcome to Notes</string>
+    <string name="intro_welcome_body">Keep short notes on your phone and find them again in seconds.</string>
+    <string name="intro_explore_title">Find anything</string>
+    <string name="intro_explore_body">Search reads every note, so you never need to sort them into folders.</string>
+    <string name="intro_done_title">Ready when you are</string>
+    <string name="intro_done_body">A short tour shows where everything is. You can skip it and replay it from the menu.</string>
+
+    <string name="tour_search_title">Search</string>
+    <string name="tour_search_body">The search button in the top bar finds notes by any word in them.</string>
+    <string name="tour_note_title">Your notes</string>
+    <string name="tour_note_body">The list shows your notes, newest first. Tap a note to open it.</string>
+    <string name="tour_add_title">Add a note</string>
+    <string name="tour_add_body">The button in the corner starts a new note.</string>
+    <string name="tour_menu_title">More options</string>
+    <string name="tour_menu_body">The menu in the top bar holds settings and lets you replay this tour.</string>
+    <string name="tour_settings_title">Settings</string>
+    <string name="tour_settings_body">The Settings item in the menu changes the theme and the sort order.</string>
+    <string name="tour_done_title">That is all</string>
+    <string name="tour_done_body">You know where everything is. Replay this tour from the menu at any time.</string>
+</resources>

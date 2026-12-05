@@ -4,8 +4,17 @@ plugins {
     alias(libs.plugins.compose.compiler) apply false
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.detekt) apply false
-    alias(libs.plugins.dokka) apply false
+    alias(libs.plugins.dokka)
     alias(libs.plugins.maven.publish) apply false
     alias(libs.plugins.roborazzi) apply false
     alias(libs.plugins.metalava) apply false
+}
+
+dokka {
+    moduleName.set("Onboard")
+}
+
+dependencies {
+    dokka(project(":onboard-tour"))
+    dokka(project(":onboard-intro"))
 }

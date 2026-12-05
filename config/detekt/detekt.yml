@@ -30,6 +30,18 @@ complexity:
     ignoreAnnotatedFunctions: [ 'Composable', 'Preview' ]
     ignorePrivate: true
 
+comments:
+  # Public API needs KDoc: Dokka publishes it as the reference.
+  UndocumentedPublicClass:
+    active: true
+    excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
+  UndocumentedPublicFunction:
+    active: true
+    excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
+  UndocumentedPublicProperty:
+    active: true
+    excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
+
 exceptions:
   # Tests catch-and-assert without rethrowing.
   SwallowedException:

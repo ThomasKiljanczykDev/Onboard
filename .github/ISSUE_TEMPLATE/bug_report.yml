@@ -1,0 +1,33 @@
+name: Bug report
+description: Onboard does not do what its documentation says.
+labels: [ bug ]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Onboard, Compose UI, Material 3, and Android versions.
+      placeholder: Onboard 0.1.0, Compose 1.13.0, Material 3 1.5.0, Android 15
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include screenshots, a recording, or a stack trace if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Code that shows the problem
+      description: The smallest composable that shows the problem.
+      render: kotlin
+    validations:
+      required: true

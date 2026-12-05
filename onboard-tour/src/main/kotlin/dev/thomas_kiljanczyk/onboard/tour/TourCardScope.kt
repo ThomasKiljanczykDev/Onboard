@@ -30,15 +30,19 @@ import androidx.compose.ui.unit.dp
 /** What a tour card can read and do. [TourHost] provides it to its `card` slot. */
 @Stable
 public interface TourCardScope {
+    /** The step on screen. */
     public val step: TourStep
 
     /** Zero-based index of [step]. */
     public val stepIndex: Int
 
+    /** The number of steps in the tour. */
     public val stepCount: Int
 
+    /** Whether [next] finishes the tour. */
     public val isLastStep: Boolean get() = stepIndex >= stepCount - 1
 
+    /** The text the host received. */
     public val strings: TourStrings
 
     /** Advances the tour. Finishes it on the last step. */

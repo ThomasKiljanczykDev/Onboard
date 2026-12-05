@@ -1,0 +1,88 @@
+# Onboard design
+
+This file records the decisions behind the public API and the build.
+Read it before you change either.
+
+## Scope
+
+- Onboard has two artifacts, `onboard-tour` and `onboard-intro`, with one shared version.
+  Neither depends on the other.
+- Persistence stays in the app.
+  Onboard reports the outcome through `onFinish`, `onComplete`, and `onSkip`, and stores nothing.
+- Onboard targets Android only.
+  The source sets and the dependencies stay free of Android-only types where Compose Multiplatform has an equivalent,
+  so a later multiplatform port needs no API change.
+
+## Tour API
+
+- **Keys are `Any`.**
+  An app picks its own key type, usually an enum.
+  Keys compare with `equals`.
+- **`TourState` is a plain class.**
+  A `ViewModel` can own it, and `rememberTourState` saves only the step index.
+  Steps hold composable lambdas, so they are never saved: the app passes them again after process death.
+- **Title and body are composable slots.**
+  The app decides how text is styled, formatted, and localized.
+- **The host provides `LocalTourState`.**
+  Screens read the current step from it, for example to hold a menu open.
+  The library has no per-container expansion API.
+- **A missing anchor skips the step after 350 ms.**
+  The delay covers navigation and first layout.
+  `keepWhenAnchorMissing` opts out.
+- **A popup target uses `anchorInPopup` and `tourSpotlight`.**
+  A popup is a separate window above the scrim, so the host cannot cut a hole for it.
+  The step fills the target instead, and the card avoids the anchor.
+- **The card is a slot.**
+  `TourCard` is the Material 3 default. `TourCardScope` gives a custom card everything the default uses.
+
+## Intro API
+
+- `IntroCarousel` takes a page count and a page slot, not a list of models.
+- `IntroPage` is the default page layout and is optional.
+- The carousel picks its layout from its own size, not from `currentWindowAdaptiveInfo()`.
+  An activity that handles configuration changes itself gets the window size a rotation late from that API.
+
+## Accessibility
+
+- A new step moves focus to the card and sets a pane title, "Step n of m".
+  A pane title is announced once, without the repetition of a live region.
+- While a step is active, the content behind the overlay is hidden from accessibility services and cannot take focus.
+- Escape and system Back skip the tour.
+- The page indicator has a polite live region, "Page n of m".
+- The sample app runs the Accessibility Test Framework on every page and every step, on a device.
+  Robolectric does not run those checks.
+- Before each minor release, test the sample with TalkBack and with a keyboard.
+
+## Compatibility
+
+- `explicitApi()` is on, and Metalava writes the public API to `api.txt` in each module.
+  CI fails when `api.txt` is out of date.
+  Kotlin's ABI validation and binary-compatibility-validator do not run with AGP 9's built-in Kotlin.
+- The artifacts use no experimental APIs of other libraries.
+  detekt's `ForbiddenImport` rule enforces this in `src/main`.
+- The dependency versions are the lowest that work: Compose 1.13, Material 3 1.5, and activity 1.13.
+  Apps resolve them upward.
+- The Kotlin API and language version is 2.2, and `coreLibrariesVersion` is 2.2.20,
+  so an app on Kotlin 2.2 can consume the artifacts.
+- Until `1.0.0`, a minor version can change the public API.
+
+## Resources
+
+- Resource names start with `onboard_tour_` or `onboard_intro_`. The build enforces the prefix.
+- Every string exists in the 14 languages that the README lists.
+
+## Build and release
+
+- The library is a standalone Gradle build.
+  While it lives in the LyricCast repository, LyricCast includes it with `includeBuild("../onboard")`
+  and explicit dependency substitution.
+- `com.vanniktech.maven.publish` publishes to Maven Central through the Central Portal.
+  The release is manual: the workflow uploads and closes the deployment, and a person releases it.
+- A tag `onboard-vX.Y.Z` starts the release workflow. The tag must match `VERSION_NAME`.
+- Roborazzi screenshot tests run under Robolectric.
+  The references are recorded on macOS. Record them again if CI on Linux reports small differences.
+
+## Deferred
+
+- A baseline profile, in 0.2.
+- Compose Multiplatform targets.

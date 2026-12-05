@@ -28,6 +28,7 @@ public class TourState(steps: List<TourStep> = emptyList()) {
     public var currentIndex: Int by mutableIntStateOf(NOT_RUNNING)
         private set
 
+    /** Whether a step is on screen. */
     public val isRunning: Boolean get() = currentIndex in steps.indices
 
     /** The step on screen, or `null` when the tour is not running. */

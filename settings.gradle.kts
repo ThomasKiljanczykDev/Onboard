@@ -30,4 +30,5 @@ rootProject.name = "onboard"
 
 include(":onboard-tour")
 include(":onboard-intro")
+include(":sample")
 include(":config:detekt-rules")
