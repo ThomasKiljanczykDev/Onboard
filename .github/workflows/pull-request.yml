@@ -62,29 +62,4 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
           TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
-        run: |
-          marker='<!-- release-preview -->'
-          version="$(.github/scripts/next-version.sh --with-commit "$(printf '%s\n\n%s' "$TITLE" "$BODY")" \
-            --notes "$RUNNER_TEMP/notes.md" || true)"
-          {
-            echo "$marker"
-            if [ -n "$version" ]; then
-              echo "The next release after this pull request merges is **$version**."
-              echo
-              echo "<details><summary>Release notes</summary>"
-              echo
-              cat "$RUNNER_TEMP/notes.md"
-              echo
-              echo "</details>"
-            else
-              echo "This pull request does not produce a release."
-              echo "Only feat, fix, perf, revert, and build(deps) commits release."
-            fi
-          } > "$RUNNER_TEMP/comment.md"
-          id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --paginate \
-            --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n1)"
-          if [ -n "$id" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
-          else
-            gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
-          fi
+        run: .github/scripts/release-preview-comment.sh

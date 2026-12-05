@@ -42,18 +42,7 @@ jobs:
         run: pip install -r .github/release-requirements.txt
       - name: Compute the version and the release notes
         id: version
-        run: |
-          version="$(.github/scripts/next-version.sh --notes "$RUNNER_TEMP/notes.md")"
-          if [ -z "$version" ]; then
-            echo "::error::Nothing to release: no feat, fix, perf, revert, or build(deps) commit since the last release."
-            exit 1
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          {
-            echo "## Onboard $version"
-            echo
-            cat "$RUNNER_TEMP/notes.md"
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: .github/scripts/prepare-release.sh
       - uses: actions/upload-artifact@v7
         with:
           name: release-notes
@@ -82,15 +71,8 @@ jobs:
           validate-wrappers: true
       - name: Check
         run: ./gradlew detekt lint testDebugUnitTest verifyRoborazziDebug --stacktrace
-      # A re-run after a partial failure skips a version that Maven Central already serves.
       - name: Publish to Maven Central
-        run: |
-          group_path="$(sed -n 's/^GROUP=//p' gradle.properties | tr . /)"
-          if curl -sfI "https://repo1.maven.org/maven2/$group_path/onboard-tour/$VERSION/onboard-tour-$VERSION.pom" > /dev/null; then
-            echo "Maven Central already serves $VERSION."
-          else
-            ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache --stacktrace
-          fi
+        run: .github/scripts/publish-maven-central.sh
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
@@ -103,13 +85,7 @@ jobs:
       - name: Create the tag and the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view "v$VERSION" > /dev/null 2>&1; then
-            echo "The release v$VERSION exists."
-          else
-            gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Onboard $VERSION" \
-              --notes-file "$RUNNER_TEMP/notes.md"
-          fi
+        run: .github/scripts/create-github-release.sh
 
   docs:
     name: Documentation
