@@ -26,7 +26,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - name: Require main
-        if: github.ref != 'refs/heads/main'
+        if: github.ref != 'refs/heads/main' && !inputs.dry-run
         run: |
           echo "::error::Run the release on main, not on $GITHUB_REF_NAME."
           exit 1
