@@ -13,4 +13,4 @@ Until `1.0.0`, a minor version can change the public API.
 - `onboard-intro`: `IntroCarousel`, `IntroPage`, `IntroDefaults`, and `IntroStrings`.
 - Button text and screen reader announcements in 14 languages.
 
-[Unreleased]: https://github.com/ThomasKiljanczykDev/onboard/commits/main
+[Unreleased]: https://github.com/ThomasKiljanczykDev/Onboard/commits/main
