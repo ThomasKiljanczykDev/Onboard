@@ -6,7 +6,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -46,7 +46,7 @@ public object TourDefaults {
     /** The text in the current locale, from the library's string resources. */
     @Composable
     public fun strings(): TourStrings {
-        val resources = LocalContext.current.resources
+        val resources = LocalResources.current
         val configuration = LocalConfiguration.current
         return remember(resources, configuration) {
             TourStrings(
