@@ -1,10 +1,16 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)"
+  ],
   "packageRules": [
     {
       "description": "Library floors are raised on purpose, not on every release.",
-      "matchFileNames": ["gradle/libs.versions.toml"],
+      "matchFileNames": [
+        "gradle/libs.versions.toml"
+      ],
       "matchDepNames": [
         "androidx.compose.ui:ui",
         "androidx.compose.foundation:foundation",
@@ -13,6 +19,35 @@
         "androidx.activity:activity-compose"
       ],
       "enabled": false
+    },
+    {
+      "description": "Tooling that the required checks cover merges by itself.",
+      "matchManagers": [
+        "github-actions",
+        "pip_requirements",
+        "gradle"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Toolchain updates change the build for everyone: a person merges them.",
+      "matchManagers": [
+        "gradle",
+        "gradle-wrapper"
+      ],
+      "matchPackageNames": [
+        "org.jetbrains.kotlin**",
+        "com.android.tools.build**",
+        "com.android.**",
+        "gradle"
+      ],
+      "automerge": false
     }
-  ]
+  ],
+  "platformAutomerge": true
 }

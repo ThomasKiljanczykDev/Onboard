@@ -25,7 +25,7 @@ The two artifacts are independent. Use either one or both.
 The [documentation](https://thomaskiljanczykdev.github.io/Onboard/) has the guide and the API reference.
 
 > [!NOTE]
-> Until `1.0.0`, a minor version can change the public API. The [changelog](CHANGELOG.md) lists every change.
+> Until `1.0.0`, a minor version can change the public API. The [changelog](https://thomaskiljanczykdev.github.io/Onboard/changelog/) lists every change.
 
 ## Installation
 
@@ -200,7 +200,7 @@ The animations in this file come from it:
 
 - [Guide and API reference](https://thomaskiljanczykdev.github.io/Onboard/)
 - [Design decisions](DESIGN.md)
-- [Changelog](CHANGELOG.md)
+- [Changelog](https://thomaskiljanczykdev.github.io/Onboard/changelog/)
 
 ## Contributing
 

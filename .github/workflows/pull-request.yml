@@ -1,0 +1,90 @@
+name: Pull request
+
+# The squash merge makes the pull request title the commit message, and the release reads the version from it.
+# pull_request_target runs the base branch's workflow, so a pull request from a fork gets a token that can comment.
+# Never check out or run the pull request's code here.
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: Conventional Commit title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            revert
+            build
+            docs
+            ci
+            test
+            refactor
+            chore
+          requireScope: false
+
+  preview:
+    name: Release preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: .github/release-requirements.txt
+      - name: Install git-cliff
+        run: pip install -r .github/release-requirements.txt
+      - name: Comment the release this pull request produces
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          marker='<!-- release-preview -->'
+          version="$(.github/scripts/next-version.sh --with-commit "$(printf '%s\n\n%s' "$TITLE" "$BODY")" \
+            --notes "$RUNNER_TEMP/notes.md" || true)"
+          {
+            echo "$marker"
+            if [ -n "$version" ]; then
+              echo "The next release after this pull request merges is **$version**."
+              echo
+              echo "<details><summary>Release notes</summary>"
+              echo
+              cat "$RUNNER_TEMP/notes.md"
+              echo
+              echo "</details>"
+            else
+              echo "This pull request does not produce a release."
+              echo "Only feat, fix, perf, revert, and build(deps) commits release."
+            fi
+          } > "$RUNNER_TEMP/comment.md"
+          id="$(gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n1)"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
+          fi

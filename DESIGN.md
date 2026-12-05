@@ -77,9 +77,14 @@ Read it before you change either.
 - The library is a standalone Gradle build.
   To test an unreleased change in an app, include it with `includeBuild` and substitute the two modules
   for the Maven coordinates.
-- `com.vanniktech.maven.publish` publishes to Maven Central through the Central Portal.
-  The release is manual: the workflow uploads and closes the deployment, and a person releases it.
-- A tag `vX.Y.Z` starts the release workflow. The tag must match `VERSION_NAME`.
+- A person starts each release by hand, so changes are released in batches.
+  Everything after the start is automatic: [RELEASING.md](RELEASING.md) lists the steps.
+- git-cliff computes the version from the Conventional Commits since the last `v*` tag.
+  No file in the repository stores the version. Local builds use `0.0.0-SNAPSHOT`.
+- The GitHub releases are the changelog. The documentation site builds its changelog page from them.
+- `com.vanniktech.maven.publish` publishes to Maven Central through the Central Portal,
+  and the workflow publishes the deployment without a manual step.
+- The release secrets are in the `release` environment, which only `main` can use.
 - Roborazzi screenshot tests run under Robolectric.
   The references are recorded on macOS.
   Linux renders curved edges slightly differently, so the comparison accepts changes in up to 0.05% of pixels.
