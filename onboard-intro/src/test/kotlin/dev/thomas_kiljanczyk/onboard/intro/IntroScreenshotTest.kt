@@ -11,6 +11,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
+import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import org.junit.Rule
 import org.junit.Test
@@ -23,6 +24,9 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = RobolectricDeviceQualifiers.MediumPhone)
 class IntroScreenshotTest {
+
+    // Linux and macOS anti-alias curved edges differently: up to 0.04% of pixels.
+    private val options = RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.0005f))
 
     @get:Rule
     val composeTestRule = createComposeRule()
@@ -47,7 +51,7 @@ class IntroScreenshotTest {
     fun introFirstPage() {
         setCarousel()
 
-        captureScreenRoboImage()
+        captureScreenRoboImage(roborazziOptions = options)
     }
 
     @Test
@@ -58,7 +62,7 @@ class IntroScreenshotTest {
             composeTestRule.waitForIdle()
         }
 
-        captureScreenRoboImage()
+        captureScreenRoboImage(roborazziOptions = options)
     }
 
     @Test
@@ -66,7 +70,7 @@ class IntroScreenshotTest {
     fun introFirstPageOnTablet() {
         setCarousel()
 
-        captureScreenRoboImage()
+        captureScreenRoboImage(roborazziOptions = options)
     }
 
     @Test
@@ -74,7 +78,7 @@ class IntroScreenshotTest {
     fun introFirstPageOnLandscapePhone() {
         setCarousel()
 
-        captureScreenRoboImage()
+        captureScreenRoboImage(roborazziOptions = options)
     }
 
     private companion object {

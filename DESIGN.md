@@ -80,7 +80,8 @@ Read it before you change either.
   The release is manual: the workflow uploads and closes the deployment, and a person releases it.
 - A tag `vX.Y.Z` starts the release workflow. The tag must match `VERSION_NAME`.
 - Roborazzi screenshot tests run under Robolectric.
-  The references are recorded on macOS. Record them again if CI on Linux reports small differences.
+  The references are recorded on macOS.
+  Linux renders curved edges slightly differently, so the comparison accepts changes in up to 0.05% of pixels.
 
 ## Deferred
 
