@@ -15,6 +15,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -22,7 +23,9 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -30,7 +33,7 @@ import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -70,8 +73,13 @@ class TourHostTest {
         body = { Text("Body $key") }
     )
 
-    private fun setContent(state: TourState, content: @Composable () -> Unit) {
+    private fun setContent(state: TourState, keyboard: Boolean = false, content: @Composable () -> Unit) {
         composeTestRule.setContent {
+            // The rule starts in touch mode, where buttons do not take focus.
+            if (keyboard) {
+                val inputModeManager = LocalInputModeManager.current
+                LaunchedEffect(Unit) { inputModeManager.requestInputMode(InputMode.Keyboard) }
+            }
             MaterialTheme {
                 TourHost(state = state, onFinish = { finishes += it }, content = content)
             }
@@ -308,7 +316,7 @@ class TourHostTest {
 
     @Test
     fun `Next takes keyboard focus when a step appears`() {
-        setContent(running(step(A), step(B))) { Anchor(A) }
+        setContent(running(step(A), step(B)), keyboard = true) { Anchor(A) }
 
         composeTestRule.onNode(hasText("Next") and hasClickAction()).assertIsFocused()
     }
@@ -316,7 +324,7 @@ class TourHostTest {
     @Test
     fun `Escape skips the tour`() {
         val state = running(step(A), step(B))
-        setContent(state) { Anchor(A) }
+        setContent(state, keyboard = true) { Anchor(A) }
 
         composeTestRule.onNode(hasText("Next") and hasClickAction()).performKeyInput { pressKey(Key.Escape) }
 

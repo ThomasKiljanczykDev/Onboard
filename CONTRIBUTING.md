@@ -41,5 +41,5 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 ```shell
 pip install -r docs/requirements.txt
 .github/scripts/build-docs.sh
-mkdocs serve
+zensical serve
 ```

@@ -15,7 +15,7 @@ android {
     namespace = "dev.thomas_kiljanczyk.onboard.intro"
     resourcePrefix = "onboard_intro_"
     compileSdk {
-        version = release(37) { minorApiLevel = 1 }
+        version = release(37) { minorApiLevel = 2 }
     }
     defaultConfig {
         minSdk = 24
@@ -36,11 +36,11 @@ android {
 
 kotlin {
     explicitApi()
-    // Matches the stdlib floor of Compose 1.13, so consumers are not forced onto a newer Kotlin.
-    coreLibrariesVersion = "2.2.20"
+    // The lowest stdlib for API version 2.3. A Kotlin 2.2 compiler still reads 2.3 metadata.
+    coreLibrariesVersion = "2.3.0"
     compilerOptions {
-        apiVersion.set(KotlinVersion.KOTLIN_2_2)
-        languageVersion.set(KotlinVersion.KOTLIN_2_2)
+        apiVersion.set(KotlinVersion.KOTLIN_2_3)
+        languageVersion.set(KotlinVersion.KOTLIN_2_3)
     }
 }
 

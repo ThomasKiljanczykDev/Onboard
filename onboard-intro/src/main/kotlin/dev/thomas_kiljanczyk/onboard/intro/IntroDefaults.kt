@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 
 /** Text of the carousel chrome. [IntroDefaults.strings] provides it in 14 languages. */
 @Immutable
@@ -26,7 +26,7 @@ public object IntroDefaults {
     /** The text in the current locale, from the library's string resources. */
     @Composable
     public fun strings(): IntroStrings {
-        val resources = LocalContext.current.resources
+        val resources = LocalResources.current
         val configuration = LocalConfiguration.current
         return remember(resources, configuration) {
             IntroStrings(

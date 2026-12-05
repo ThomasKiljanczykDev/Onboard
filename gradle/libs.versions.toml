@@ -1,14 +1,14 @@
 [versions]
 androidGradlePlugin = "9.5.3"
-kotlin = "2.4.21"
-detekt = "2.0.0-alpha.6"
-detektComposeRules = "0.6.8"
+kotlin = "2.5.0"
+detekt = "2.0.0-alpha.7"
+detektComposeRules = "0.6.10"
 dokka = "2.3.0"
 mavenPublish = "0.37.0"
 metalava = "0.5.1"
 
 # Library floors: the lowest versions the published artifacts need. Consumers resolve upward.
-compose = "1.13.0"
+compose = "1.13.1"
 compose-material3 = "1.5.0"
 activity-compose = "1.13.0"
 
