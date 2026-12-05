@@ -1,12 +1,10 @@
 name: Docs
 
 # Publishes the documentation site, with the API reference, to GitHub Pages.
-# Needs Pages enabled with "GitHub Actions" as the source.
+# The release workflow calls it. Run it by hand for a documentation-only fix.
 on:
+  workflow_call:
   workflow_dispatch:
-  push:
-    tags:
-      - 'v*'
 
 permissions:
   contents: read
@@ -40,6 +38,8 @@ jobs:
         run: pip install -r docs/requirements.txt
       - name: Build the site
         run: .github/scripts/build-docs.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

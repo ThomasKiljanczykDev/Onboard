@@ -18,10 +18,26 @@ For a bug, include the Onboard, Compose, and Material 3 versions and the smalles
 4. If the public API changed, commit the regenerated `api.txt` files.
 5. If a screenshot changed on purpose, record the references again with `./gradlew recordRoborazziDebug`
    and commit them.
-6. Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
-7. Open a pull request.
+6. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) title.
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+## Pull request titles
+
+A pull request merges as one commit, and its title becomes the commit message.
+The release computes the next version from these titles and writes them into the release notes.
+A check fails the pull request when the title does not follow Conventional Commits.
+
+| Title type | Release |
+| --- | --- |
+| `feat` | Minor version. Listed under Added. |
+| `fix` | Patch version. Listed under Fixed. |
+| `perf`, `revert` | Patch version. Listed under Changed. |
+| `build(deps)` | Patch version. Listed under Dependencies. Use it when you raise a dependency of the artifacts. |
+| `docs`, `ci`, `test`, `refactor`, `chore`, other `build` | No release. |
+
+- Mark a breaking change with `!`, for example `feat!: remove TourState.reset`.
+  Before `1.0.0`, a breaking change releases a minor version. From `1.0.0`, it releases a major version.
+- Write the title as the release note a user reads: what changed, in the imperative.
+- A comment on the pull request shows the version that the next release gets after the merge.
 
 ## Rules
 
