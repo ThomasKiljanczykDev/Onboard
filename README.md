@@ -25,7 +25,6 @@ The two artifacts are independent. Use either one or both.
 The [documentation](https://thomaskiljanczykdev.github.io/Onboard/) has the guide and the API reference.
 
 > [!NOTE]
-> Onboard is not published yet. The first release is `0.1.0`.
 > Until `1.0.0`, a minor version can change the public API. The [changelog](CHANGELOG.md) lists every change.
 
 ## Installation
