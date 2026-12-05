@@ -26,8 +26,9 @@ theme:
 
 markdown_extensions:
   - admonition
-  - github-callouts
   - pymdownx.highlight
+  - pymdownx.quotes:
+      callouts: true
   - pymdownx.superfences
   - tables
   - toc:

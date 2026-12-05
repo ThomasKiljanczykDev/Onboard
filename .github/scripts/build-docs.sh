@@ -28,4 +28,4 @@ rewrite_links CONTRIBUTING.md > docs/contributing.md
 rm -rf docs/api
 cp -R build/dokka/html docs/api
 
-mkdocs build --strict
+zensical build --strict
