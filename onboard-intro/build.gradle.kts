@@ -19,6 +19,10 @@ android {
     }
     defaultConfig {
         minSdk = 24
+        // Defaults to compileSdk with its minor level. Compose 1.13 already requires 37.
+        aarMetadata {
+            minCompileSdk = 37
+        }
     }
     buildFeatures {
         compose = true
