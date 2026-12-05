@@ -78,8 +78,10 @@ package dev.thomas_kiljanczyk.onboard.tour {
 
   @androidx.compose.runtime.Immutable public final class TourStep {
     ctor @KotlinOnly public TourStep(Object key, optional Object? anchor, optional boolean keepWhenAnchorMissing, optional boolean anchorInPopup, optional dev.thomas_kiljanczyk.onboard.tour.TourCardPosition cardPosition, optional kotlin.jvm.functions.Function0<kotlin.Unit> onEnter, kotlin.jvm.functions.Function0<kotlin.Unit> title, kotlin.jvm.functions.Function0<kotlin.Unit> body);
+    ctor @KotlinOnly public TourStep(Object key, java.util.List<java.lang.Object> anchors, optional boolean keepWhenAnchorMissing, optional boolean anchorInPopup, optional dev.thomas_kiljanczyk.onboard.tour.TourCardPosition cardPosition, optional kotlin.jvm.functions.Function0<kotlin.Unit> onEnter, kotlin.jvm.functions.Function0<kotlin.Unit> title, kotlin.jvm.functions.Function0<kotlin.Unit> body);
     method @InaccessibleFromKotlin public Object? getAnchor();
     method @InaccessibleFromKotlin public boolean getAnchorInPopup();
+    method @InaccessibleFromKotlin public java.util.List<java.lang.Object> getAnchors();
     method @InaccessibleFromKotlin public kotlin.jvm.functions.Function0<kotlin.Unit> getBody();
     method @InaccessibleFromKotlin public boolean getKeepWhenAnchorMissing();
     method @InaccessibleFromKotlin public Object getKey();
@@ -87,6 +89,7 @@ package dev.thomas_kiljanczyk.onboard.tour {
     method @InaccessibleFromKotlin public kotlin.jvm.functions.Function0<kotlin.Unit> getTitle();
     property public Object? anchor;
     property public boolean anchorInPopup;
+    property public java.util.List<java.lang.Object> anchors;
     property public kotlin.jvm.functions.Function0<kotlin.Unit> body;
     property public dev.thomas_kiljanczyk.onboard.tour.TourCardPosition cardPosition;
     property public boolean keepWhenAnchorMissing;

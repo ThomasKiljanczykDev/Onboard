@@ -41,14 +41,15 @@ class TourScreenshotTest {
 
     private fun setTour(
         anchor: Any?,
+        anchors: List<Any> = listOfNotNull(anchor),
         anchorInPopup: Boolean = false,
         cardPosition: TourCardPosition = TourCardPosition.Auto,
         content: @Composable () -> Unit
     ) {
         val shown = TourStep(
             key = "shown",
-            anchor = anchor,
-            keepWhenAnchorMissing = anchor == null,
+            anchors = anchors,
+            keepWhenAnchorMissing = anchors.isEmpty(),
             anchorInPopup = anchorInPopup,
             cardPosition = cardPosition,
             title = { Text(TITLE) },
@@ -97,6 +98,18 @@ class TourScreenshotTest {
     }
 
     @Test
+    fun tourCardBelowSeveralAnchors() {
+        setTour(anchor = null, anchors = listOf(BACK, FORWARD)) {
+            Box(Modifier.fillMaxSize().padding(top = 120.dp, start = 24.dp, end = 24.dp)) {
+                Target(BACK, Modifier.align(Alignment.TopStart).size(96.dp, 48.dp))
+                Target(FORWARD, Modifier.align(Alignment.TopEnd).size(96.dp, 48.dp))
+            }
+        }
+
+        captureScreenRoboImage(roborazziOptions = options)
+    }
+
+    @Test
     fun tourCardWithoutAnchor() {
         setTour(anchor = null) { }
 
@@ -133,6 +146,8 @@ class TourScreenshotTest {
             "Write a song from scratch, or build a setlist by picking songs from your library and putting them in order."
         const val TABS = "tabs"
         const val FAB = "fab"
+        const val BACK = "back"
+        const val FORWARD = "forward"
         const val IMPORT = "import"
         const val EXPORT = "export"
         const val CATEGORIES = "categories"

@@ -84,7 +84,8 @@ fun NotesApp() {
 | `TourStep` parameter | Effect |
 | --- | --- |
 | `anchor = null` | Shows the card in the middle of the screen, without a spotlight. |
-| `keepWhenAnchorMissing = true` | Shows the card when no element has the anchor key. Otherwise the tour skips the step after 350 ms. |
+| `anchors = listOf(a, b)` | Spotlights several elements at once, and places the card against the area that covers them. |
+| `keepWhenAnchorMissing = true` | Shows the card when no element has an anchor key of the step. Otherwise the tour skips the step after 350 ms. |
 | `cardPosition` | `Auto` places the card below or above the anchor. `Top` and `Bottom` pin it to an edge. |
 | `onEnter` | Runs when the step starts, for example to navigate to the screen of the anchor. |
 

@@ -13,7 +13,7 @@ import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.platform.InspectorInfo
 
 /**
- * Fills this element with [color] while the current step's [TourStep.anchor] equals [key].
+ * Fills this element with [color] while the current step's [TourStep.anchors] contain [key].
  *
  * Use it on targets inside a popup, together with [TourStep.anchorInPopup]:
  * a popup draws above the scrim, so the host cannot dim around it.
@@ -49,7 +49,7 @@ private class TourSpotlightNode(var key: Any, var color: Color, var shape: Shape
 
     override fun ContentDrawScope.draw() {
         // Reading the step here subscribes the draw pass to it.
-        if (currentValueOf(LocalTourStateProvider)?.currentStep?.anchor == key) {
+        if (currentValueOf(LocalTourStateProvider)?.currentStep?.anchors?.contains(key) == true) {
             drawOutline(shape.createOutline(size, layoutDirection, this), color)
         }
         drawContent()

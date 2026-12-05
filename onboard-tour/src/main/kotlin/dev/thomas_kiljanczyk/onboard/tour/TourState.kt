@@ -98,7 +98,7 @@ public fun rememberTourState(steps: List<TourStep>): TourState {
  *
  * ```
  * val tourStep = LocalTourState.current?.currentStep
- * val expanded = userExpanded || tourStep?.anchor in menuItemAnchors
+ * val expanded = userExpanded || tourStep?.anchors.orEmpty().any { it in menuItemAnchors }
  * ```
  */
 public val LocalTourState: CompositionLocal<TourState?> get() = LocalTourStateProvider
