@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboard_intro_previous">이전</string>
+    <string name="onboard_intro_next">다음</string>
+    <string name="onboard_intro_get_started">시작하기</string>
+    <string name="onboard_intro_skip">건너뛰기</string>
+    <string name="onboard_intro_page_announcement">%2$d페이지 중 %1$d페이지</string>
+</resources>

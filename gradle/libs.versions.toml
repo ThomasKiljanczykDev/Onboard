@@ -10,7 +10,6 @@ metalava = "0.5.1"
 # Library floors: the lowest versions the published artifacts need. Consumers resolve upward.
 compose = "1.13.0"
 compose-material3 = "1.5.0"
-compose-material3-adaptive = "1.3.0"
 activity-compose = "1.13.0"
 
 junit = "4.13.2"
@@ -27,7 +26,6 @@ androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling
 androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4", version.ref = "compose" }
 androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest", version.ref = "compose" }
 androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "compose-material3" }
-androidx-compose-material3-adaptive = { module = "androidx.compose.material3.adaptive:adaptive", version.ref = "compose-material3-adaptive" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
 
 junit = { module = "junit:junit", version.ref = "junit" }

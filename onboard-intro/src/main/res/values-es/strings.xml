@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboard_intro_previous">Atrás</string>
+    <string name="onboard_intro_next">Siguiente</string>
+    <string name="onboard_intro_get_started">Empezar</string>
+    <string name="onboard_intro_skip">Omitir</string>
+    <string name="onboard_intro_page_announcement">Página %1$d de %2$d</string>
+</resources>

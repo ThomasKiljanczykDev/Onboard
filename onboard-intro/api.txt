@@ -1,1 +1,38 @@
 // Signature format: 4.0
+package dev.thomas_kiljanczyk.onboard.intro {
+
+  public final class IntroCarouselKt {
+    method @KotlinOnly @androidx.compose.runtime.Composable public static void IntroCarousel(int pageCount, kotlin.jvm.functions.Function0<kotlin.Unit> onComplete, kotlin.jvm.functions.Function0<kotlin.Unit> onSkip, optional androidx.compose.ui.Modifier modifier, optional dev.thomas_kiljanczyk.onboard.intro.IntroStrings strings, kotlin.jvm.functions.Function2<dev.thomas_kiljanczyk.onboard.intro.IntroPageScope,java.lang.Integer,kotlin.Unit> page);
+  }
+
+  public final class IntroDefaults {
+    method @KotlinOnly @androidx.compose.runtime.Composable public dev.thomas_kiljanczyk.onboard.intro.IntroStrings strings();
+    field public static final dev.thomas_kiljanczyk.onboard.intro.IntroDefaults INSTANCE;
+  }
+
+  @androidx.compose.runtime.Stable public interface IntroPageScope {
+    method @InaccessibleFromKotlin public boolean isSideBySide();
+    property public abstract androidx.compose.ui.unit.Dp illustrationSize;
+    property public abstract boolean isSideBySide;
+  }
+
+  public final class IntroPageScopeKt {
+    method @KotlinOnly @androidx.compose.runtime.Composable public static void IntroPage(dev.thomas_kiljanczyk.onboard.intro.IntroPageScope, kotlin.jvm.functions.Function0<kotlin.Unit> illustration, kotlin.jvm.functions.Function0<kotlin.Unit> title, kotlin.jvm.functions.Function0<kotlin.Unit> body, optional androidx.compose.ui.Modifier modifier);
+  }
+
+  @androidx.compose.runtime.Immutable public final class IntroStrings {
+    ctor public IntroStrings(String previous, String next, String getStarted, String skip, kotlin.jvm.functions.Function2<? super java.lang.Integer,? super java.lang.Integer,java.lang.String> pageAnnouncement);
+    method @InaccessibleFromKotlin public String getGetStarted();
+    method @InaccessibleFromKotlin public String getNext();
+    method @InaccessibleFromKotlin public kotlin.jvm.functions.Function2<java.lang.Integer,java.lang.Integer,java.lang.String> getPageAnnouncement();
+    method @InaccessibleFromKotlin public String getPrevious();
+    method @InaccessibleFromKotlin public String getSkip();
+    property public String getStarted;
+    property public String next;
+    property public kotlin.jvm.functions.Function2<java.lang.Integer,java.lang.Integer,java.lang.String> pageAnnouncement;
+    property public String previous;
+    property public String skip;
+  }
+
+}
+

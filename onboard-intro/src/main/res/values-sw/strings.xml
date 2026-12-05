@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboard_intro_previous">Rudi</string>
+    <string name="onboard_intro_next">Endelea</string>
+    <string name="onboard_intro_get_started">Anza</string>
+    <string name="onboard_intro_skip">Ruka</string>
+    <string name="onboard_intro_page_announcement">Ukurasa %1$d kati ya %2$d</string>
+</resources>
