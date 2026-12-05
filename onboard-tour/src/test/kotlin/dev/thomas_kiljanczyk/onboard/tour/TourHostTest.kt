@@ -73,6 +73,13 @@ class TourHostTest {
         body = { Text("Body $key") }
     )
 
+    private fun steps(vararg anchors: Any) = TourStep(
+        key = anchors.first(),
+        anchors = anchors.toList(),
+        title = { Text("Title ${anchors.first()}") },
+        body = { Text("Body ${anchors.first()}") }
+    )
+
     private fun setContent(state: TourState, keyboard: Boolean = false, content: @Composable () -> Unit) {
         composeTestRule.setContent {
             // The rule starts in touch mode, where buttons do not take focus.
@@ -249,6 +256,48 @@ class TourHostTest {
 
         assertThat(state.currentIndex).isEqualTo(0)
         composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a step with several anchors shows when all are laid out`() {
+        composeTestRule.mainClock.autoAdvance = false
+        val state = running(steps(A, B))
+        setContent(state) {
+            Column {
+                Anchor(A)
+                Anchor(B)
+            }
+        }
+
+        composeTestRule.mainClock.advanceTimeBy(100)
+
+        assertThat(state.currentIndex).isEqualTo(0)
+        composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a step with some anchors missing shows with the rest after the settle delay`() {
+        composeTestRule.mainClock.autoAdvance = false
+        val state = running(steps(A, B))
+        setContent(state) { Anchor(A) }
+
+        composeTestRule.mainClock.advanceTimeBy(300)
+        composeTestRule.onNodeWithText("Title $A").assertDoesNotExist()
+
+        composeTestRule.mainClock.advanceTimeBy(1_000)
+        assertThat(state.currentIndex).isEqualTo(0)
+        composeTestRule.onNodeWithText("Title $A").assertIsDisplayed()
+    }
+
+    @Test
+    fun `a step with all anchors missing skips after the settle delay`() {
+        composeTestRule.mainClock.autoAdvance = false
+        val state = running(steps(A, B), step(C, anchor = null))
+        setContent(state) { }
+
+        composeTestRule.mainClock.advanceTimeBy(400)
+
+        assertThat(state.currentIndex).isEqualTo(1)
     }
 
     @Test

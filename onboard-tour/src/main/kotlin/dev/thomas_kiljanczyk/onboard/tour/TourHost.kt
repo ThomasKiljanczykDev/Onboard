@@ -30,9 +30,10 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathFillType
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -126,16 +127,23 @@ private fun TourOverlay(
     card: @Composable TourCardScope.() -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val anchorBounds = step.anchor?.let { state.anchors[it] }
-    val settling = step.anchor != null && anchorBounds == null && !step.keepWhenAnchorMissing
-    LaunchedEffect(step, settling) {
-        if (settling) {
+    val anchorBounds = step.anchors.mapNotNull { state.anchors[it] }
+    val anchorMissing = anchorBounds.size < step.anchors.size
+    var settled by remember(step) { mutableStateOf(false) }
+    LaunchedEffect(step, anchorMissing) {
+        if (anchorMissing) {
             delay(ANCHOR_SETTLE_MILLIS.milliseconds)
-            Log.d(TAG, "Skipping $step: no tourAnchor(${step.anchor}) was laid out.")
-            state.next()
+            if (!step.keepWhenAnchorMissing && step.anchors.none { state.anchors[it] != null }) {
+                Log.d(TAG, "Skipping $step: no tourAnchor(${step.anchors}) was laid out.")
+                state.next()
+            } else {
+                settled = true
+            }
         }
     }
-    if (settling) {
+    // A single missing anchor with keepWhenAnchorMissing shows the centered card at once, as it would after waiting.
+    val waitForAll = !step.keepWhenAnchorMissing || step.anchors.size > 1
+    if (anchorMissing && !settled && waitForAll) {
         return
     }
 
@@ -162,17 +170,15 @@ private fun TourOverlay(
 private fun TourOverlayContent(
     state: TourState,
     step: TourStep,
-    anchorBounds: Rect?,
+    anchorBounds: List<Rect>,
     scrimColor: Color,
     strings: TourStrings,
     card: @Composable TourCardScope.() -> Unit
 ) {
     // Keyed on presence rather than on the bounds, so the scroll it causes does not restart it.
-    val anchorPresent = anchorBounds != null
-    LaunchedEffect(step, anchorPresent) {
-        if (anchorPresent) {
-            step.anchor?.let { state.anchors.bringIntoView(it) }
-        }
+    val presentAnchors = step.anchors.filter { state.anchors[it] != null }
+    LaunchedEffect(step, presentAnchors) {
+        presentAnchors.forEach { state.anchors.bringIntoView(it) }
     }
 
     val focusRequester = remember { FocusRequester() }
@@ -188,7 +194,7 @@ private fun TourOverlayContent(
 
     // Anchor bounds are in screen space (see TourAnchorRegistry), so rebase them on the overlay.
     var rootOffset by remember { mutableStateOf(Offset.Zero) }
-    val localAnchor = anchorBounds?.translate(-rootOffset.x, -rootOffset.y)
+    val localAnchors = anchorBounds.map { it.translate(-rootOffset.x, -rootOffset.y) }
 
     val safeInsets = WindowInsets.safeDrawing.asPaddingValues()
     val insetTop = with(density) { safeInsets.calculateTopPadding().toPx() }
@@ -213,22 +219,19 @@ private fun TourOverlayContent(
             }
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            val cutout = localAnchor.takeUnless { step.anchorInPopup }
-            if (cutout == null) {
-                drawRect(scrimColor)
-            } else {
-                val path = Path().apply {
-                    fillType = PathFillType.EvenOdd
-                    addRect(Rect(Offset.Zero, size))
+            val cutouts = if (step.anchorInPopup) emptyList() else localAnchors
+            // Non-zero fill unions overlapping spotlights; even-odd would dim where they overlap.
+            val spotlights = Path().apply {
+                cutouts.forEach {
                     addRoundRect(
                         RoundRect(
-                            rect = cutout.inflate(spotlightPadding),
+                            rect = it.inflate(spotlightPadding),
                             cornerRadius = CornerRadius(spotlightCorner, spotlightCorner)
                         )
                     )
                 }
-                drawPath(path, scrimColor)
             }
+            clipPath(spotlights, ClipOp.Difference) { drawRect(scrimColor) }
         }
 
         val cardMaxWidth = with(density) { TourDefaults.CardMaxWidth.roundToPx() }
@@ -242,7 +245,7 @@ private fun TourOverlayContent(
             )
             val placeable = measurables.first().measure(cardConstraints)
             val (x, y) = TourCardPlacement.offsetFor(
-                anchor = localAnchor,
+                anchor = localAnchors.union(),
                 cardWidth = placeable.width.toFloat(),
                 cardHeight = placeable.height.toFloat(),
                 containerWidth = constraints.maxWidth.toFloat(),
@@ -257,6 +260,15 @@ private fun TourOverlayContent(
             }
         }
     }
+}
+
+private fun List<Rect>.union(): Rect? = reduceOrNull { acc, rect ->
+    Rect(
+        left = minOf(acc.left, rect.left),
+        top = minOf(acc.top, rect.top),
+        right = maxOf(acc.right, rect.right),
+        bottom = maxOf(acc.bottom, rect.bottom)
+    )
 }
 
 private class HostTourCardScope(

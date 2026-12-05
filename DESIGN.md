@@ -26,9 +26,14 @@ Read it before you change either.
 - **The host provides `LocalTourState`.**
   Screens read the current step from it, for example to hold a menu open.
   The library has no per-container expansion API.
+- **A step can have several anchors.**
+  Each gets its own spotlight, and the card is placed against the area that covers them all.
+  A control split around other content, such as back and forward buttons on each side of a strip, stays one step.
+  `anchor` is a shorthand constructor parameter for a single anchor.
 - **A missing anchor skips the step after 350 ms.**
   The delay covers navigation and first layout.
-  `keepWhenAnchorMissing` opts out.
+  A step whose anchors are only partly laid out after the delay shows with those that are.
+  `keepWhenAnchorMissing` opts out of the skip.
 - **A popup target uses `anchorInPopup` and `tourSpotlight`.**
   A popup is a separate window above the scrim, so the host cannot cut a hole for it.
   The step fills the target instead, and the card avoids the anchor.

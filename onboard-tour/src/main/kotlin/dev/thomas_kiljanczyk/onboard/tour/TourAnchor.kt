@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.relocation.bringIntoView
 
 /**
- * Makes this element a target for [TourStep.anchor] steps with the same [key].
+ * Makes this element a target for [TourStep.anchors] steps with the same [key].
  * Outside a [TourHost], the modifier does nothing.
  *
  * Give an element the same key in every layout it appears in,
