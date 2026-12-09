@@ -1,0 +1,117 @@
+public final class dev/thomas_kiljanczyk/onboard/tour/ComposableSingletons$TourHostKt {
+	public static final field INSTANCE Ldev/thomas_kiljanczyk/onboard/tour/ComposableSingletons$TourHostKt;
+	public fun <init> ()V
+	public final fun getLambda$-238541228$onboard_onboard_tour ()Lkotlin/jvm/functions/Function3;
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourAnchorKt {
+	public static final fun tourAnchor (Landroidx/compose/ui/Modifier;Ljava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourCardPosition {
+	public static final field Companion Ldev/thomas_kiljanczyk/onboard/tour/TourCardPosition$Companion;
+	public static final synthetic fun box-impl (I)Ldev/thomas_kiljanczyk/onboard/tour/TourCardPosition;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (ILjava/lang/Object;)Z
+	public static final fun equals-impl0 (II)Z
+	public fun hashCode ()I
+	public static fun hashCode-impl (I)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (I)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()I
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourCardPosition$Companion {
+	public final fun getAuto-uihFcaI ()I
+	public final fun getBottom-uihFcaI ()I
+	public final fun getTop-uihFcaI ()I
+}
+
+public abstract interface class dev/thomas_kiljanczyk/onboard/tour/TourCardScope {
+	public abstract fun getStep ()Ldev/thomas_kiljanczyk/onboard/tour/TourStep;
+	public abstract fun getStepCount ()I
+	public abstract fun getStepIndex ()I
+	public abstract fun getStrings ()Ldev/thomas_kiljanczyk/onboard/tour/TourStrings;
+	public abstract fun initialFocus (Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+	public fun isLastStep ()Z
+	public abstract fun next ()V
+	public abstract fun skip ()V
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourCardScope$DefaultImpls {
+	public static fun isLastStep (Ldev/thomas_kiljanczyk/onboard/tour/TourCardScope;)Z
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourCardScopeKt {
+	public static final fun TourCard (Ldev/thomas_kiljanczyk/onboard/tour/TourCardScope;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/thomas_kiljanczyk/onboard/tour/TourDefaults;
+	public final fun getCardGap-D9Ej5fM ()F
+	public final fun getCardMaxWidth-D9Ej5fM ()F
+	public final fun getSpotlightCornerRadius-D9Ej5fM ()F
+	public final fun getSpotlightPadding-D9Ej5fM ()F
+	public final fun scrimColor-WaAFU9c (Landroidx/compose/runtime/Composer;I)J
+	public final fun strings (Landroidx/compose/runtime/Composer;I)Ldev/thomas_kiljanczyk/onboard/tour/TourStrings;
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourHostKt {
+	public static final fun TourHost-hYmLsZ8 (Ldev/thomas_kiljanczyk/onboard/tour/TourState;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;JLdev/thomas_kiljanczyk/onboard/tour/TourStrings;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourSpotlightKt {
+	public static final fun tourSpotlight-9LQNqLg (Landroidx/compose/ui/Modifier;Ljava/lang/Object;JLandroidx/compose/ui/graphics/Shape;)Landroidx/compose/ui/Modifier;
+	public static synthetic fun tourSpotlight-9LQNqLg$default (Landroidx/compose/ui/Modifier;Ljava/lang/Object;JLandroidx/compose/ui/graphics/Shape;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourState {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCurrentIndex ()I
+	public final fun getCurrentStep ()Ldev/thomas_kiljanczyk/onboard/tour/TourStep;
+	public final fun getSteps ()Ljava/util/List;
+	public final fun isRunning ()Z
+	public final fun next ()V
+	public final fun setSteps (Ljava/util/List;)V
+	public final fun skip ()V
+	public final fun start (I)V
+	public static synthetic fun start$default (Ldev/thomas_kiljanczyk/onboard/tour/TourState;IILjava/lang/Object;)V
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourStateKt {
+	public static final fun getLocalTourState ()Landroidx/compose/runtime/CompositionLocal;
+	public static final fun rememberTourState (Ljava/util/List;Landroidx/compose/runtime/Composer;I)Ldev/thomas_kiljanczyk/onboard/tour/TourState;
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourStep {
+	public static final field $stable I
+	public synthetic fun <init> (Ljava/lang/Object;Ljava/lang/Object;ZZILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/Object;Ljava/lang/Object;ZZILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/Object;Ljava/util/List;ZZILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/Object;Ljava/util/List;ZZILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAnchor ()Ljava/lang/Object;
+	public final fun getAnchorInPopup ()Z
+	public final fun getAnchors ()Ljava/util/List;
+	public final fun getBody ()Lkotlin/jvm/functions/Function2;
+	public final fun getCardPosition-uihFcaI ()I
+	public final fun getKeepWhenAnchorMissing ()Z
+	public final fun getKey ()Ljava/lang/Object;
+	public final fun getOnEnter ()Lkotlin/jvm/functions/Function0;
+	public final fun getTitle ()Lkotlin/jvm/functions/Function2;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/thomas_kiljanczyk/onboard/tour/TourStrings {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;)V
+	public final fun getDone ()Ljava/lang/String;
+	public final fun getNext ()Ljava/lang/String;
+	public final fun getSkip ()Ljava/lang/String;
+	public final fun getStepAnnouncement ()Lkotlin/jvm/functions/Function2;
+	public final fun getStepCounter ()Lkotlin/jvm/functions/Function2;
+}
+

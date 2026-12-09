@@ -1,6 +1,6 @@
 # Module onboard-intro
 
-A full-screen intro carousel for Jetpack Compose, with Skip, Back, and Next buttons and a page indicator.
+A full-screen intro carousel for Compose Multiplatform, with Skip, Back, and Next buttons and a page indicator.
 
 Start with `IntroCarousel` and `IntroPage`.
 

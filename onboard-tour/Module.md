@@ -1,6 +1,6 @@
 # Module onboard-tour
 
-A guided tour for Jetpack Compose. It dims the screen around one element at a time and explains it in a card.
+A guided tour for Compose Multiplatform. It dims the screen around one element at a time and explains it in a card.
 
 Start with `TourHost`, `TourState`, `TourStep`, and `Modifier.tourAnchor`.
 

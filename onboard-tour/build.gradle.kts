@@ -1,41 +1,20 @@
 import dev.detekt.gradle.Detekt
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
+    // The multiplatform Android library plugin registers no lint task without it.
+    alias(libs.plugins.android.lint)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.jetbrains.compose)
     alias(libs.plugins.detekt)
     alias(libs.plugins.dokka)
     alias(libs.plugins.maven.publish)
     alias(libs.plugins.roborazzi)
-    alias(libs.plugins.metalava)
-}
-
-android {
-    namespace = "dev.thomas_kiljanczyk.onboard.tour"
-    resourcePrefix = "onboard_tour_"
-    compileSdk {
-        version = release(37) { minorApiLevel = 2 }
-    }
-    defaultConfig {
-        minSdk = 24
-        // Defaults to compileSdk with its minor level. Compose 1.13 already requires 37.
-        aarMetadata {
-            minCompileSdk = 37
-        }
-    }
-    buildFeatures {
-        compose = true
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    testOptions {
-        unitTests {
-            isIncludeAndroidResources = true
-        }
-    }
 }
 
 kotlin {
@@ -46,6 +25,88 @@ kotlin {
         apiVersion.set(KotlinVersion.KOTLIN_2_3)
         languageVersion.set(KotlinVersion.KOTLIN_2_3)
     }
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation()
+
+    android {
+        namespace = "dev.thomas_kiljanczyk.onboard.tour"
+        compileSdk {
+            version = release(37) { minorApiLevel = 2 }
+        }
+        minSdk = 24
+        aarMetadata {
+            // Defaults to compileSdk with its minor level. Compose 1.13 already requires 37.
+            minCompileSdk = 37
+        }
+        androidResources {
+            enable = true
+        }
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+        }
+    }
+    jvm {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_17)
+            // Compiled on JDK 25; keeps desktop code off post-17 JDK APIs.
+            freeCompilerArgs.add("-Xjdk-release=17")
+        }
+    }
+    iosArm64()
+    iosSimulatorArm64()
+
+    // Compose UI tests run on the Skiko platforms; on Android they need Robolectric, so they stay in androidHostTest.
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    applyDefaultHierarchyTemplate {
+        common {
+            group("skiko") {
+                withJvm()
+                group("ios")
+            }
+        }
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            api(libs.jetbrains.compose.ui)
+            implementation(libs.jetbrains.compose.foundation)
+            implementation(libs.jetbrains.compose.material3)
+            implementation(libs.jetbrains.compose.resources)
+            implementation(libs.jetbrains.navigationevent.compose)
+            implementation(libs.jetbrains.compose.ui.tooling.preview)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
+        getByName("skikoTest").dependencies {
+            implementation(libs.jetbrains.compose.ui.test)
+        }
+        jvmTest.dependencies {
+            implementation(compose.desktop.currentOs)
+        }
+        androidMain.dependencies {
+            // Activity 1.12+ provides the navigation event dispatcher that back handling needs.
+            implementation(libs.androidx.activity.compose)
+        }
+        getByName("androidHostTest").dependencies {
+            implementation(libs.junit)
+            implementation(libs.google.truth)
+            implementation(libs.robolectric)
+            implementation(libs.roborazzi)
+            implementation(libs.roborazzi.compose)
+            implementation(libs.androidx.test.core)
+            implementation(libs.androidx.compose.ui.test.junit4)
+            implementation(libs.androidx.compose.ui.test.manifest)
+        }
+    }
+}
+
+compose.resources {
+    packageOfResClass = "dev.thomas_kiljanczyk.onboard.tour.resources"
+    publicResClass = false
 }
 
 dokka {
@@ -56,10 +117,16 @@ dokka {
 }
 
 roborazzi {
-    outputDir.set(file("src/test/screenshots"))
+    outputDir.set(file("src/androidHostTest/screenshots"))
 }
 
 detekt {
+    source.setFrom(
+        "src/commonMain/kotlin",
+        "src/commonTest/kotlin",
+        "src/skikoTest/kotlin",
+        "src/androidHostTest/kotlin"
+    )
     parallel.set(true)
     buildUponDefaultConfig.set(true)
     config.setFrom(rootProject.file("config/detekt/detekt.yml"))
@@ -72,22 +139,6 @@ tasks.withType<Detekt>().configureEach {
 }
 
 dependencies {
-    api(libs.androidx.compose.ui)
-    implementation(libs.androidx.compose.foundation)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-    debugImplementation(libs.androidx.compose.ui.tooling)
-
-    testImplementation(libs.junit)
-    testImplementation(libs.google.truth)
-    testImplementation(libs.robolectric)
-    testImplementation(libs.roborazzi)
-    testImplementation(libs.roborazzi.compose)
-    testImplementation(libs.androidx.test.core)
-    testImplementation(libs.androidx.compose.ui.test.junit4)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
-
     detektPlugins(libs.detekt.formatting)
     detektPlugins(libs.detekt.composeRules)
     detektPlugins(project(":config:detekt-rules"))

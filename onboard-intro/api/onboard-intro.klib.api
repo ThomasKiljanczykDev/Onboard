@@ -1,0 +1,51 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <onboard:onboard-intro>
+abstract interface dev.thomas_kiljanczyk.onboard.intro/IntroPageScope { // dev.thomas_kiljanczyk.onboard.intro/IntroPageScope|null[0]
+    abstract val illustrationSize // dev.thomas_kiljanczyk.onboard.intro/IntroPageScope.illustrationSize|{}illustrationSize[0]
+        abstract fun <get-illustrationSize>(): androidx.compose.ui.unit/Dp // dev.thomas_kiljanczyk.onboard.intro/IntroPageScope.illustrationSize.<get-illustrationSize>|<get-illustrationSize>(){}[0]
+    abstract val isSideBySide // dev.thomas_kiljanczyk.onboard.intro/IntroPageScope.isSideBySide|{}isSideBySide[0]
+        abstract fun <get-isSideBySide>(): kotlin/Boolean // dev.thomas_kiljanczyk.onboard.intro/IntroPageScope.isSideBySide.<get-isSideBySide>|<get-isSideBySide>(){}[0]
+}
+
+final class dev.thomas_kiljanczyk.onboard.intro/IntroStrings { // dev.thomas_kiljanczyk.onboard.intro/IntroStrings|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/String, kotlin/Function2<kotlin/Int, kotlin/Int, kotlin/String>) // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.String;kotlin.Function2<kotlin.Int,kotlin.Int,kotlin.String>){}[0]
+
+    final val getStarted // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.getStarted|{}getStarted[0]
+        final fun <get-getStarted>(): kotlin/String // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.getStarted.<get-getStarted>|<get-getStarted>(){}[0]
+    final val next // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.next|{}next[0]
+        final fun <get-next>(): kotlin/String // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.next.<get-next>|<get-next>(){}[0]
+    final val pageAnnouncement // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.pageAnnouncement|{}pageAnnouncement[0]
+        final fun <get-pageAnnouncement>(): kotlin/Function2<kotlin/Int, kotlin/Int, kotlin/String> // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.pageAnnouncement.<get-pageAnnouncement>|<get-pageAnnouncement>(){}[0]
+    final val previous // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.previous|{}previous[0]
+        final fun <get-previous>(): kotlin/String // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.previous.<get-previous>|<get-previous>(){}[0]
+    final val skip // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.skip|{}skip[0]
+        final fun <get-skip>(): kotlin/String // dev.thomas_kiljanczyk.onboard.intro/IntroStrings.skip.<get-skip>|<get-skip>(){}[0]
+}
+
+final object dev.thomas_kiljanczyk.onboard.intro/IntroDefaults { // dev.thomas_kiljanczyk.onboard.intro/IntroDefaults|null[0]
+    final fun strings(androidx.compose.runtime/Composer?, kotlin/Int): dev.thomas_kiljanczyk.onboard.intro/IntroStrings // dev.thomas_kiljanczyk.onboard.intro/IntroDefaults.strings|strings(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+}
+
+final val dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_array$stableprop // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_array$stableprop|#static{}dev_thomas_kiljanczyk_onboard_intro_resources_Res_array$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_drawable$stableprop // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_drawable$stableprop|#static{}dev_thomas_kiljanczyk_onboard_intro_resources_Res_drawable$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_font$stableprop // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_font$stableprop|#static{}dev_thomas_kiljanczyk_onboard_intro_resources_Res_font$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_plurals$stableprop // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_plurals$stableprop|#static{}dev_thomas_kiljanczyk_onboard_intro_resources_Res_plurals$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_string$stableprop // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_string$stableprop|#static{}dev_thomas_kiljanczyk_onboard_intro_resources_Res_string$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.intro/dev_thomas_kiljanczyk_onboard_intro_IntroDefaults$stableprop // dev.thomas_kiljanczyk.onboard.intro/dev_thomas_kiljanczyk_onboard_intro_IntroDefaults$stableprop|#static{}dev_thomas_kiljanczyk_onboard_intro_IntroDefaults$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.intro/dev_thomas_kiljanczyk_onboard_intro_IntroStrings$stableprop // dev.thomas_kiljanczyk.onboard.intro/dev_thomas_kiljanczyk_onboard_intro_IntroStrings$stableprop|#static{}dev_thomas_kiljanczyk_onboard_intro_IntroStrings$stableprop[0]
+
+final fun (dev.thomas_kiljanczyk.onboard.intro/IntroPageScope).dev.thomas_kiljanczyk.onboard.intro/IntroPage(kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.thomas_kiljanczyk.onboard.intro/IntroPage|IntroPage@dev.thomas_kiljanczyk.onboard.intro.IntroPageScope(kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_array$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_array$stableprop_getter|dev_thomas_kiljanczyk_onboard_intro_resources_Res_array$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_drawable$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_drawable$stableprop_getter|dev_thomas_kiljanczyk_onboard_intro_resources_Res_drawable$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_font$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_font$stableprop_getter|dev_thomas_kiljanczyk_onboard_intro_resources_Res_font$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_plurals$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_plurals$stableprop_getter|dev_thomas_kiljanczyk_onboard_intro_resources_Res_plurals$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_string$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.intro.resources/dev_thomas_kiljanczyk_onboard_intro_resources_Res_string$stableprop_getter|dev_thomas_kiljanczyk_onboard_intro_resources_Res_string$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.intro/IntroCarousel(kotlin/Int, kotlin/Function0<kotlin/Unit>, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, dev.thomas_kiljanczyk.onboard.intro/IntroStrings?, kotlin/Function4<dev.thomas_kiljanczyk.onboard.intro/IntroPageScope, kotlin/Int, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.thomas_kiljanczyk.onboard.intro/IntroCarousel|IntroCarousel(kotlin.Int;kotlin.Function0<kotlin.Unit>;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;dev.thomas_kiljanczyk.onboard.intro.IntroStrings?;kotlin.Function4<dev.thomas_kiljanczyk.onboard.intro.IntroPageScope,kotlin.Int,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.thomas_kiljanczyk.onboard.intro/dev_thomas_kiljanczyk_onboard_intro_IntroDefaults$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.intro/dev_thomas_kiljanczyk_onboard_intro_IntroDefaults$stableprop_getter|dev_thomas_kiljanczyk_onboard_intro_IntroDefaults$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.intro/dev_thomas_kiljanczyk_onboard_intro_IntroStrings$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.intro/dev_thomas_kiljanczyk_onboard_intro_IntroStrings$stableprop_getter|dev_thomas_kiljanczyk_onboard_intro_IntroStrings$stableprop_getter(){}[0]
