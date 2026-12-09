@@ -3,11 +3,13 @@ androidGradlePlugin = "9.5.3"
 kotlin = "2.5.0"
 detekt = "2.0.0-alpha.7"
 detektComposeRules = "0.6.10"
-dokka = "2.3.0"
+dokka = "2.3.1"
 mavenPublish = "0.37.0"
-metalava = "0.5.1"
+composeMultiplatform = "1.13.0"
+navigationevent = "1.1.0"
 
 # Library floors: the lowest versions the published artifacts need. Consumers resolve upward.
+# Compose Multiplatform 1.13.0 resolves to AndroidX Compose UI 1.13.0 and Material 3 1.5.0 on Android.
 compose = "1.13.1"
 compose-material3 = "1.5.0"
 activity-compose = "1.13.0"
@@ -43,13 +45,24 @@ detekt-formatting = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version
 detekt-composeRules = { module = "io.nlopez.compose.rules:detekt", version.ref = "detektComposeRules" }
 detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
 
+jetbrains-compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+jetbrains-compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+jetbrains-compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "composeMultiplatform" }
+jetbrains-compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
+jetbrains-navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "navigationevent" }
+jetbrains-compose-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
+jetbrains-compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "composeMultiplatform" }
+
 [plugins]
 android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
+android-lint = { id = "com.android.lint", version.ref = "androidGradlePlugin" }
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidGradlePlugin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+jetbrains-compose = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
 maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
-metalava = { id = "me.tylerbwong.gradle.metalava", version.ref = "metalava" }

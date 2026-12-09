@@ -14,7 +14,7 @@ complexity:
     ignoreAnnotated: [ 'Composable' ]
   # Combinatorial sweeps in tests nest by design.
   NestedBlockDepth:
-    excludes: [ '**/test/**', '**/androidTest/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**' ]
   LongMethod:
     allowedLines: 80
     # Composables are long by construction, not complex.
@@ -26,6 +26,8 @@ complexity:
     # State/callback parameter lists are the Compose idiom.
     ignoreAnnotated: [ 'Composable' ]
   TooManyFunctions:
+    # Detekt's default test excludes predate the androidHostTest source set.
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**' ]
     # Many small composables per file is intended.
     ignoreAnnotatedFunctions: [ 'Composable', 'Preview' ]
     ignorePrivate: true
@@ -34,23 +36,25 @@ comments:
   # Public API needs KDoc: Dokka publishes it as the reference.
   UndocumentedPublicClass:
     active: true
-    excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**', '**/sample/**' ]
   UndocumentedPublicFunction:
     active: true
-    excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**', '**/sample/**' ]
   UndocumentedPublicProperty:
     active: true
-    excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**', '**/sample/**' ]
 
 exceptions:
   # Tests catch-and-assert without rethrowing.
   SwallowedException:
-    excludes: [ '**/test/**', '**/androidTest/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**' ]
 
 naming:
   # Composables are PascalCase.
   FunctionNaming:
     ignoreAnnotated: [ 'Composable' ]
+    # Backtick test names; detekt's default test excludes predate the androidHostTest source set.
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**' ]
   # `dev.thomas_kiljanczyk`: the underscore is in the published id.
   PackageNaming:
     packagePattern: '[a-z]+(\.[a-z_][A-Za-z0-9_]*)*'
@@ -60,7 +64,7 @@ naming:
 
 style:
   MagicNumber:
-    excludes: [ '**/test/**', '**/androidTest/**', '**/*.kts' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**', '**/*.kts' ]
     ignoreNumbers: [ '-1', '0', '1', '2', '100' ]
     ignoreEnums: true
     ignoreRanges: true
@@ -78,7 +82,7 @@ style:
   # The pattern matches the marker import that every `@OptIn(Experimental…::class)` needs.
   ForbiddenImport:
     active: true
-    excludes: [ '**/test/**', '**/androidTest/**', '**/sample/**' ]
+    excludes: [ '**/test/**', '**/androidTest/**', '**/androidHostTest/**', '**/commonTest/**', '**/skikoTest/**', '**/sample/**' ]
     forbiddenImports:
       - value: '*.Experimental*'
         reason: 'Experimental APIs of other libraries have no binary-compatibility guarantee for consumers.'

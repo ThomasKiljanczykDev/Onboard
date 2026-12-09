@@ -1,0 +1,140 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <onboard:onboard-tour>
+abstract interface dev.thomas_kiljanczyk.onboard.tour/TourCardScope { // dev.thomas_kiljanczyk.onboard.tour/TourCardScope|null[0]
+    abstract val step // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.step|{}step[0]
+        abstract fun <get-step>(): dev.thomas_kiljanczyk.onboard.tour/TourStep // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.step.<get-step>|<get-step>(){}[0]
+    abstract val stepCount // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.stepCount|{}stepCount[0]
+        abstract fun <get-stepCount>(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.stepCount.<get-stepCount>|<get-stepCount>(){}[0]
+    abstract val stepIndex // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.stepIndex|{}stepIndex[0]
+        abstract fun <get-stepIndex>(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.stepIndex.<get-stepIndex>|<get-stepIndex>(){}[0]
+    abstract val strings // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.strings|{}strings[0]
+        abstract fun <get-strings>(): dev.thomas_kiljanczyk.onboard.tour/TourStrings // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.strings.<get-strings>|<get-strings>(){}[0]
+    open val isLastStep // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.isLastStep|{}isLastStep[0]
+        open fun <get-isLastStep>(): kotlin/Boolean // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.isLastStep.<get-isLastStep>|<get-isLastStep>(){}[0]
+
+    abstract fun (androidx.compose.ui/Modifier).initialFocus(): androidx.compose.ui/Modifier // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.initialFocus|initialFocus@androidx.compose.ui.Modifier(){}[0]
+    abstract fun next() // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.next|next(){}[0]
+    abstract fun skip() // dev.thomas_kiljanczyk.onboard.tour/TourCardScope.skip|skip(){}[0]
+}
+
+final class dev.thomas_kiljanczyk.onboard.tour/TourState { // dev.thomas_kiljanczyk.onboard.tour/TourState|null[0]
+    constructor <init>(kotlin.collections/List<dev.thomas_kiljanczyk.onboard.tour/TourStep> = ...) // dev.thomas_kiljanczyk.onboard.tour/TourState.<init>|<init>(kotlin.collections.List<dev.thomas_kiljanczyk.onboard.tour.TourStep>){}[0]
+
+    final val currentStep // dev.thomas_kiljanczyk.onboard.tour/TourState.currentStep|{}currentStep[0]
+        final fun <get-currentStep>(): dev.thomas_kiljanczyk.onboard.tour/TourStep? // dev.thomas_kiljanczyk.onboard.tour/TourState.currentStep.<get-currentStep>|<get-currentStep>(){}[0]
+    final val isRunning // dev.thomas_kiljanczyk.onboard.tour/TourState.isRunning|{}isRunning[0]
+        final fun <get-isRunning>(): kotlin/Boolean // dev.thomas_kiljanczyk.onboard.tour/TourState.isRunning.<get-isRunning>|<get-isRunning>(){}[0]
+
+    final var currentIndex // dev.thomas_kiljanczyk.onboard.tour/TourState.currentIndex|{}currentIndex[0]
+        final fun <get-currentIndex>(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/TourState.currentIndex.<get-currentIndex>|<get-currentIndex>(){}[0]
+    final var steps // dev.thomas_kiljanczyk.onboard.tour/TourState.steps|{}steps[0]
+        final fun <get-steps>(): kotlin.collections/List<dev.thomas_kiljanczyk.onboard.tour/TourStep> // dev.thomas_kiljanczyk.onboard.tour/TourState.steps.<get-steps>|<get-steps>(){}[0]
+        final fun <set-steps>(kotlin.collections/List<dev.thomas_kiljanczyk.onboard.tour/TourStep>) // dev.thomas_kiljanczyk.onboard.tour/TourState.steps.<set-steps>|<set-steps>(kotlin.collections.List<dev.thomas_kiljanczyk.onboard.tour.TourStep>){}[0]
+
+    final fun next() // dev.thomas_kiljanczyk.onboard.tour/TourState.next|next(){}[0]
+    final fun skip() // dev.thomas_kiljanczyk.onboard.tour/TourState.skip|skip(){}[0]
+    final fun start(kotlin/Int = ...) // dev.thomas_kiljanczyk.onboard.tour/TourState.start|start(kotlin.Int){}[0]
+}
+
+final class dev.thomas_kiljanczyk.onboard.tour/TourStep { // dev.thomas_kiljanczyk.onboard.tour/TourStep|null[0]
+    constructor <init>(kotlin/Any, kotlin.collections/List<kotlin/Any>, kotlin/Boolean = ..., kotlin/Boolean = ..., dev.thomas_kiljanczyk.onboard.tour/TourCardPosition = ..., kotlin/Function0<kotlin/Unit> = ..., kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>) // dev.thomas_kiljanczyk.onboard.tour/TourStep.<init>|<init>(kotlin.Any;kotlin.collections.List<kotlin.Any>;kotlin.Boolean;kotlin.Boolean;dev.thomas_kiljanczyk.onboard.tour.TourCardPosition;kotlin.Function0<kotlin.Unit>;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){}[0]
+    constructor <init>(kotlin/Any, kotlin/Any? = ..., kotlin/Boolean = ..., kotlin/Boolean = ..., dev.thomas_kiljanczyk.onboard.tour/TourCardPosition = ..., kotlin/Function0<kotlin/Unit> = ..., kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>) // dev.thomas_kiljanczyk.onboard.tour/TourStep.<init>|<init>(kotlin.Any;kotlin.Any?;kotlin.Boolean;kotlin.Boolean;dev.thomas_kiljanczyk.onboard.tour.TourCardPosition;kotlin.Function0<kotlin.Unit>;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>){}[0]
+
+    final val anchor // dev.thomas_kiljanczyk.onboard.tour/TourStep.anchor|{}anchor[0]
+        final fun <get-anchor>(): kotlin/Any? // dev.thomas_kiljanczyk.onboard.tour/TourStep.anchor.<get-anchor>|<get-anchor>(){}[0]
+    final val anchorInPopup // dev.thomas_kiljanczyk.onboard.tour/TourStep.anchorInPopup|{}anchorInPopup[0]
+        final fun <get-anchorInPopup>(): kotlin/Boolean // dev.thomas_kiljanczyk.onboard.tour/TourStep.anchorInPopup.<get-anchorInPopup>|<get-anchorInPopup>(){}[0]
+    final val anchors // dev.thomas_kiljanczyk.onboard.tour/TourStep.anchors|{}anchors[0]
+        final fun <get-anchors>(): kotlin.collections/List<kotlin/Any> // dev.thomas_kiljanczyk.onboard.tour/TourStep.anchors.<get-anchors>|<get-anchors>(){}[0]
+    final val body // dev.thomas_kiljanczyk.onboard.tour/TourStep.body|{}body[0]
+        final fun <get-body>(): kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit> // dev.thomas_kiljanczyk.onboard.tour/TourStep.body.<get-body>|<get-body>(){}[0]
+    final val cardPosition // dev.thomas_kiljanczyk.onboard.tour/TourStep.cardPosition|{}cardPosition[0]
+        final fun <get-cardPosition>(): dev.thomas_kiljanczyk.onboard.tour/TourCardPosition // dev.thomas_kiljanczyk.onboard.tour/TourStep.cardPosition.<get-cardPosition>|<get-cardPosition>(){}[0]
+    final val keepWhenAnchorMissing // dev.thomas_kiljanczyk.onboard.tour/TourStep.keepWhenAnchorMissing|{}keepWhenAnchorMissing[0]
+        final fun <get-keepWhenAnchorMissing>(): kotlin/Boolean // dev.thomas_kiljanczyk.onboard.tour/TourStep.keepWhenAnchorMissing.<get-keepWhenAnchorMissing>|<get-keepWhenAnchorMissing>(){}[0]
+    final val key // dev.thomas_kiljanczyk.onboard.tour/TourStep.key|{}key[0]
+        final fun <get-key>(): kotlin/Any // dev.thomas_kiljanczyk.onboard.tour/TourStep.key.<get-key>|<get-key>(){}[0]
+    final val onEnter // dev.thomas_kiljanczyk.onboard.tour/TourStep.onEnter|{}onEnter[0]
+        final fun <get-onEnter>(): kotlin/Function0<kotlin/Unit> // dev.thomas_kiljanczyk.onboard.tour/TourStep.onEnter.<get-onEnter>|<get-onEnter>(){}[0]
+    final val title // dev.thomas_kiljanczyk.onboard.tour/TourStep.title|{}title[0]
+        final fun <get-title>(): kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit> // dev.thomas_kiljanczyk.onboard.tour/TourStep.title.<get-title>|<get-title>(){}[0]
+
+    final fun toString(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourStep.toString|toString(){}[0]
+}
+
+final class dev.thomas_kiljanczyk.onboard.tour/TourStrings { // dev.thomas_kiljanczyk.onboard.tour/TourStrings|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String, kotlin/Function2<kotlin/Int, kotlin/Int, kotlin/String>, kotlin/Function2<kotlin/Int, kotlin/Int, kotlin/String>) // dev.thomas_kiljanczyk.onboard.tour/TourStrings.<init>|<init>(kotlin.String;kotlin.String;kotlin.String;kotlin.Function2<kotlin.Int,kotlin.Int,kotlin.String>;kotlin.Function2<kotlin.Int,kotlin.Int,kotlin.String>){}[0]
+
+    final val done // dev.thomas_kiljanczyk.onboard.tour/TourStrings.done|{}done[0]
+        final fun <get-done>(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourStrings.done.<get-done>|<get-done>(){}[0]
+    final val next // dev.thomas_kiljanczyk.onboard.tour/TourStrings.next|{}next[0]
+        final fun <get-next>(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourStrings.next.<get-next>|<get-next>(){}[0]
+    final val skip // dev.thomas_kiljanczyk.onboard.tour/TourStrings.skip|{}skip[0]
+        final fun <get-skip>(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourStrings.skip.<get-skip>|<get-skip>(){}[0]
+    final val stepAnnouncement // dev.thomas_kiljanczyk.onboard.tour/TourStrings.stepAnnouncement|{}stepAnnouncement[0]
+        final fun <get-stepAnnouncement>(): kotlin/Function2<kotlin/Int, kotlin/Int, kotlin/String> // dev.thomas_kiljanczyk.onboard.tour/TourStrings.stepAnnouncement.<get-stepAnnouncement>|<get-stepAnnouncement>(){}[0]
+    final val stepCounter // dev.thomas_kiljanczyk.onboard.tour/TourStrings.stepCounter|{}stepCounter[0]
+        final fun <get-stepCounter>(): kotlin/Function2<kotlin/Int, kotlin/Int, kotlin/String> // dev.thomas_kiljanczyk.onboard.tour/TourStrings.stepCounter.<get-stepCounter>|<get-stepCounter>(){}[0]
+}
+
+final value class dev.thomas_kiljanczyk.onboard.tour/TourCardPosition { // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition|null[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.toString|toString(){}[0]
+
+    final object Companion { // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.Companion|null[0]
+        final val Auto // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.Companion.Auto|{}Auto[0]
+            final fun <get-Auto>(): dev.thomas_kiljanczyk.onboard.tour/TourCardPosition // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.Companion.Auto.<get-Auto>|<get-Auto>(){}[0]
+        final val Bottom // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.Companion.Bottom|{}Bottom[0]
+            final fun <get-Bottom>(): dev.thomas_kiljanczyk.onboard.tour/TourCardPosition // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.Companion.Bottom.<get-Bottom>|<get-Bottom>(){}[0]
+        final val Top // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.Companion.Top|{}Top[0]
+            final fun <get-Top>(): dev.thomas_kiljanczyk.onboard.tour/TourCardPosition // dev.thomas_kiljanczyk.onboard.tour/TourCardPosition.Companion.Top.<get-Top>|<get-Top>(){}[0]
+    }
+}
+
+final object dev.thomas_kiljanczyk.onboard.tour/TourDefaults { // dev.thomas_kiljanczyk.onboard.tour/TourDefaults|null[0]
+    final val CardGap // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.CardGap|{}CardGap[0]
+        final fun <get-CardGap>(): androidx.compose.ui.unit/Dp // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.CardGap.<get-CardGap>|<get-CardGap>(){}[0]
+    final val CardMaxWidth // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.CardMaxWidth|{}CardMaxWidth[0]
+        final fun <get-CardMaxWidth>(): androidx.compose.ui.unit/Dp // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.CardMaxWidth.<get-CardMaxWidth>|<get-CardMaxWidth>(){}[0]
+    final val SpotlightCornerRadius // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.SpotlightCornerRadius|{}SpotlightCornerRadius[0]
+        final fun <get-SpotlightCornerRadius>(): androidx.compose.ui.unit/Dp // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.SpotlightCornerRadius.<get-SpotlightCornerRadius>|<get-SpotlightCornerRadius>(){}[0]
+    final val SpotlightPadding // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.SpotlightPadding|{}SpotlightPadding[0]
+        final fun <get-SpotlightPadding>(): androidx.compose.ui.unit/Dp // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.SpotlightPadding.<get-SpotlightPadding>|<get-SpotlightPadding>(){}[0]
+
+    final fun scrimColor(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.ui.graphics/Color // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.scrimColor|scrimColor(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+    final fun strings(androidx.compose.runtime/Composer?, kotlin/Int): dev.thomas_kiljanczyk.onboard.tour/TourStrings // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.strings|strings(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+}
+
+final val dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_plurals$stableprop // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_plurals$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_resources_Res_plurals$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_string$stableprop // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_string$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_resources_Res_string$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour/LocalTourState // dev.thomas_kiljanczyk.onboard.tour/LocalTourState|{}LocalTourState[0]
+    final fun <get-LocalTourState>(): androidx.compose.runtime/CompositionLocal<dev.thomas_kiljanczyk.onboard.tour/TourState?> // dev.thomas_kiljanczyk.onboard.tour/LocalTourState.<get-LocalTourState>|<get-LocalTourState>(){}[0]
+final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourDefaults$stableprop // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourDefaults$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_TourDefaults$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).dev.thomas_kiljanczyk.onboard.tour/tourAnchor(kotlin/Any): androidx.compose.ui/Modifier // dev.thomas_kiljanczyk.onboard.tour/tourAnchor|tourAnchor@androidx.compose.ui.Modifier(kotlin.Any){}[0]
+final fun (androidx.compose.ui/Modifier).dev.thomas_kiljanczyk.onboard.tour/tourSpotlight(kotlin/Any, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Shape = ...): androidx.compose.ui/Modifier // dev.thomas_kiljanczyk.onboard.tour/tourSpotlight|tourSpotlight@androidx.compose.ui.Modifier(kotlin.Any;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Shape){}[0]
+final fun (dev.thomas_kiljanczyk.onboard.tour/TourCardScope).dev.thomas_kiljanczyk.onboard.tour/TourCard(androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.thomas_kiljanczyk.onboard.tour/TourCard|TourCard@dev.thomas_kiljanczyk.onboard.tour.TourCardScope(androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_plurals$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_plurals$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_resources_Res_plurals$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_string$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_string$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_resources_Res_string$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour/TourHost(dev.thomas_kiljanczyk.onboard.tour/TourState, androidx.compose.ui/Modifier?, kotlin/Function1<kotlin/Boolean, kotlin/Unit>?, androidx.compose.ui.graphics/Color, dev.thomas_kiljanczyk.onboard.tour/TourStrings?, kotlin/Function3<dev.thomas_kiljanczyk.onboard.tour/TourCardScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // dev.thomas_kiljanczyk.onboard.tour/TourHost|TourHost(dev.thomas_kiljanczyk.onboard.tour.TourState;androidx.compose.ui.Modifier?;kotlin.Function1<kotlin.Boolean,kotlin.Unit>?;androidx.compose.ui.graphics.Color;dev.thomas_kiljanczyk.onboard.tour.TourStrings?;kotlin.Function3<dev.thomas_kiljanczyk.onboard.tour.TourCardScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourDefaults$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourDefaults$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_TourDefaults$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour/rememberTourState(kotlin.collections/List<dev.thomas_kiljanczyk.onboard.tour/TourStep>, androidx.compose.runtime/Composer?, kotlin/Int): dev.thomas_kiljanczyk.onboard.tour/TourState // dev.thomas_kiljanczyk.onboard.tour/rememberTourState|rememberTourState(kotlin.collections.List<dev.thomas_kiljanczyk.onboard.tour.TourStep>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]

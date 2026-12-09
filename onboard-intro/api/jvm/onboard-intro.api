@@ -1,0 +1,46 @@
+public final class dev/thomas_kiljanczyk/onboard/intro/ComposableSingletons$IntroCarouselKt {
+	public static final field INSTANCE Ldev/thomas_kiljanczyk/onboard/intro/ComposableSingletons$IntroCarouselKt;
+	public fun <init> ()V
+	public final fun getLambda$-1167258545$onboard_onboard_intro ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-391010991$onboard_onboard_intro ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$-788225729$onboard_onboard_intro ()Lkotlin/jvm/functions/Function4;
+	public final fun getLambda$1974662755$onboard_onboard_intro ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$670270506$onboard_onboard_intro ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class dev/thomas_kiljanczyk/onboard/intro/ComposableSingletons$PageIndicatorKt {
+	public static final field INSTANCE Ldev/thomas_kiljanczyk/onboard/intro/ComposableSingletons$PageIndicatorKt;
+	public fun <init> ()V
+	public final fun getLambda$100872379$onboard_onboard_intro ()Lkotlin/jvm/functions/Function2;
+	public final fun getLambda$123919638$onboard_onboard_intro ()Lkotlin/jvm/functions/Function2;
+}
+
+public final class dev/thomas_kiljanczyk/onboard/intro/IntroCarouselKt {
+	public static final fun IntroCarousel (ILkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ldev/thomas_kiljanczyk/onboard/intro/IntroStrings;Lkotlin/jvm/functions/Function4;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/thomas_kiljanczyk/onboard/intro/IntroDefaults {
+	public static final field $stable I
+	public static final field INSTANCE Ldev/thomas_kiljanczyk/onboard/intro/IntroDefaults;
+	public final fun strings (Landroidx/compose/runtime/Composer;I)Ldev/thomas_kiljanczyk/onboard/intro/IntroStrings;
+}
+
+public abstract interface class dev/thomas_kiljanczyk/onboard/intro/IntroPageScope {
+	public abstract fun getIllustrationSize-D9Ej5fM ()F
+	public abstract fun isSideBySide ()Z
+}
+
+public final class dev/thomas_kiljanczyk/onboard/intro/IntroPageScopeKt {
+	public static final fun IntroPage (Ldev/thomas_kiljanczyk/onboard/intro/IntroPageScope;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function2;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class dev/thomas_kiljanczyk/onboard/intro/IntroStrings {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+	public final fun getGetStarted ()Ljava/lang/String;
+	public final fun getNext ()Ljava/lang/String;
+	public final fun getPageAnnouncement ()Lkotlin/jvm/functions/Function2;
+	public final fun getPrevious ()Ljava/lang/String;
+	public final fun getSkip ()Ljava/lang/String;
+}
+

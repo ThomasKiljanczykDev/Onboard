@@ -52,7 +52,8 @@ jobs:
     name: Publish ${{ needs.prepare.outputs.version }}
     needs: prepare
     if: ${{ !inputs.dry-run }}
-    runs-on: ubuntu-latest
+    # iOS artifacts compile only on macOS.
+    runs-on: macos-latest
     timeout-minutes: 60
     environment: release
     permissions:
@@ -65,12 +66,13 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          # Matches gradle/gradle-daemon-jvm.properties.
+          java-version: '25'
       - uses: gradle/actions/setup-gradle@v6
         with:
           validate-wrappers: true
       - name: Check
-        run: ./gradlew detekt lint testDebugUnitTest verifyRoborazziDebug --stacktrace
+        run: ./gradlew detekt lint allTests verifyRoborazziAndroidHostTest checkKotlinAbi --stacktrace
       - name: Publish to Maven Central
         run: .github/scripts/publish-maven-central.sh
         env:

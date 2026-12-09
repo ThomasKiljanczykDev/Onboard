@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Fails when the committed api.txt files differ from the public API. Run from the repository root.
+# Fails when the committed ABI dumps differ from the public API. Run from the repository root on macOS.
 set -euo pipefail
 
-./gradlew metalavaGenerateSignatureRelease --stacktrace
-if ! git diff --exit-code -- '*/api.txt'; then
-  echo "::error::Public API changed. Run ./gradlew metalavaGenerateSignatureRelease and commit api.txt."
+./gradlew checkKotlinAbi --stacktrace || {
+  echo "::error::Public API changed. Run ./gradlew updateKotlinAbi and commit the api/ dumps."
   exit 1
-fi
+}

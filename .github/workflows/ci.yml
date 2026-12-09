@@ -24,7 +24,8 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          # Matches gradle/gradle-daemon-jvm.properties.
+          java-version: '25'
       - uses: gradle/actions/setup-gradle@v6
         with:
           validate-wrappers: true
@@ -33,11 +34,9 @@ jobs:
       - name: Lint
         run: ./gradlew lint --stacktrace
       - name: Unit tests and screenshot verification
-        run: ./gradlew testDebugUnitTest verifyRoborazziDebug --stacktrace
-      - name: Public API is up to date
-        run: .github/scripts/check-public-api.sh
+        run: ./gradlew testAndroidHostTest jvmTest verifyRoborazziAndroidHostTest :sample:testDebugUnitTest :sample:verifyRoborazziDebug --stacktrace
       - name: Assemble release and docs
-        run: ./gradlew assembleRelease dokkaGenerate --stacktrace
+        run: ./gradlew assemble dokkaGenerate --stacktrace
       - name: Upload reports
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
@@ -46,6 +45,33 @@ jobs:
           path: |
             **/build/reports/
             **/build/outputs/roborazzi/
+          if-no-files-found: ignore
+
+  apple:
+    name: iOS tests and public API
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # Matches gradle/gradle-daemon-jvm.properties.
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          validate-wrappers: true
+      - name: iOS simulator tests
+        run: ./gradlew iosSimulatorArm64Test --stacktrace
+      # The KLib dump needs the iOS targets, which compile only on macOS.
+      - name: Public API is up to date
+        run: .github/scripts/check-public-api.sh
+      - name: Upload reports
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: apple-reports
+          path: '**/build/reports/'
           if-no-files-found: ignore
 
   accessibility:
@@ -70,7 +96,8 @@ jobs:
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '17'
+          # Matches gradle/gradle-daemon-jvm.properties.
+          java-version: '25'
       - uses: gradle/actions/setup-gradle@v6
         with:
           validate-wrappers: true

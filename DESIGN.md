@@ -9,9 +9,11 @@ Read it before you change either.
   Neither depends on the other.
 - Persistence stays in the app.
   Onboard reports the outcome through `onFinish`, `onComplete`, and `onSkip`, and stores nothing.
-- Onboard targets Android only.
-  The source sets and the dependencies stay free of Android-only types where Compose Multiplatform has an equivalent,
-  so a later multiplatform port needs no API change.
+- Onboard is Compose Multiplatform: Android, desktop (JVM), and iOS (`iosArm64`, `iosSimulatorArm64`).
+  All code is in `commonMain`. Neither module has platform source sets beyond dependencies.
+  Web targets wait for a request.
+- On Android, the Compose Multiplatform artifacts resolve to the AndroidX ones,
+  so an Android-only app gets the same dependencies as before.
 
 ## Tour API
 
@@ -52,30 +54,41 @@ Read it before you change either.
 - A new step moves focus to the card and sets a pane title, "Step n of m".
   A pane title is announced once, without the repetition of a live region.
 - While a step is active, the content behind the overlay is hidden from accessibility services and cannot take focus.
-- Escape and system Back skip the tour.
+- Escape and system Back skip the tour. Back goes through `androidx.navigationevent`,
+  which covers the Android back gesture, the iOS back swipe, and nothing on desktop.
 - The page indicator has a polite live region, "Page n of m".
 - The sample app runs the Accessibility Test Framework on every page and every step, on a device.
   Robolectric does not run those checks.
 - Before each minor release, test the sample with TalkBack and with a keyboard.
+  Accessibility on iOS and desktop depends on Compose Multiplatform's VoiceOver and desktop semantics,
+  and no automated check covers it.
 
 ## Compatibility
 
-- `explicitApi()` is on, and Metalava writes the public API to `api.txt` in each module.
-  CI fails when `api.txt` is out of date.
-  Kotlin's ABI validation and binary-compatibility-validator do not run with AGP 9's built-in Kotlin.
+- `explicitApi()` is on, and Kotlin's ABI validation writes the public API to `api/` in each module:
+  a JVM dump for Android and desktop, and a KLib dump for iOS.
+  CI fails when a dump is out of date.
 - The artifacts use no experimental APIs of other libraries.
-  detekt's `ForbiddenImport` rule enforces this in `src/main`.
-- The dependency versions are the lowest that work: Compose 1.13.1, Material 3 1.5, and activity 1.13.
+  detekt's `ForbiddenImport` rule enforces this in `commonMain`.
+- The dependency versions are the lowest that work: Compose Multiplatform 1.13.0, which is Compose 1.13 and
+  Material 3 1.5 on Android, navigationevent 1.1, and activity 1.13.
   Apps resolve them upward.
 - The Kotlin API and language version is 2.3, and `coreLibrariesVersion` is 2.3.0.
   Kotlin 2.5 deprecates version 2.2.
-  A Kotlin compiler reads metadata one version ahead, so an app on Kotlin 2.2 can consume the artifacts.
+  A Kotlin compiler reads metadata one version ahead, so an app on Kotlin 2.2 can consume the JVM and Android artifacts.
+  iOS klibs carry the ABI version of the compiler that built them, so an app that targets iOS needs that Kotlin version or newer.
 - Until `1.0.0`, a minor version can change the public API.
 
 ## Resources
 
-- Resource names start with `onboard_tour_` or `onboard_intro_`. The build enforces the prefix.
+- Strings are Compose Multiplatform resources in `src/commonMain/composeResources`, with an internal `Res` class
+  per module, so they cannot collide with an app's resources. Names keep the `onboard_tour_` and `onboard_intro_`
+  prefixes.
 - Every string exists in the 14 languages that the README lists.
+- Compose resources match only language and region, so Chinese is `values-zh` (Simplified),
+  and Indonesian is in both `values-in` and `values-id`: Android and older JDKs report `in`, iOS reports `id`.
+- Strings with arguments use `%1$d` placeholders. The `strings()` lambdas fill them with `formatPositional`,
+  because `stringResource` with arguments needs a composable context.
 
 ## Build and release
 
@@ -90,6 +103,10 @@ Read it before you change either.
 - `com.vanniktech.maven.publish` publishes to Maven Central through the Central Portal,
   and the workflow publishes the deployment without a manual step.
 - The release secrets are in the `release` environment, which only `main` can use.
+- Tests that need Android run as Android host tests under Robolectric.
+  Pure logic tests are in `commonTest`, so they also run on desktop and the iOS simulator.
+  Compose UI tests for desktop and iOS are in `skikoTest`, a source set shared by the `jvm` and `ios` targets.
+  On Android those flows are covered by the host tests, because a Compose UI test there needs Robolectric.
 - Roborazzi screenshot tests run under Robolectric.
   The references are recorded on macOS.
   Linux renders curved edges slightly differently, so the comparison accepts changes in up to 0.05% of pixels.
@@ -97,4 +114,4 @@ Read it before you change either.
 ## Deferred
 
 - A baseline profile, in 0.2.
-- Compose Multiplatform targets.
+- Web targets (`wasmJs`, `js`).

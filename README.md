@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/thomas.kiljanczyk.dev)
 
-Guided tours and intro carousels for Jetpack Compose on Android.
+Guided tours and intro carousels for Compose Multiplatform: Android, iOS, and desktop.
 
 | Guided tour | Intro carousel |
 | --- | --- |
@@ -37,11 +37,26 @@ dependencies {
 }
 ```
 
+In a multiplatform project, add them to `commonMain`:
+
+```kotlin
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("dev.thomas-kiljanczyk:onboard-tour:0.1.0")
+            implementation("dev.thomas-kiljanczyk:onboard-intro:0.1.0")
+        }
+    }
+}
+```
+
 Requirements:
 
-- `minSdk` 24 or higher.
-- Compose UI 1.13 or higher, and Material 3 1.5 or higher.
-- Kotlin 2.2 or higher.
+- Targets: Android, desktop (JVM 17), `iosArm64`, and `iosSimulatorArm64`.
+- On Android, `minSdk` 24 or higher.
+- Compose Multiplatform 1.13 or higher.
+  On Android, that is Compose UI 1.13 and Material 3 1.5.
+- Kotlin 2.2 or higher on Android and desktop. Kotlin 2.5 or higher when the app targets iOS.
 
 ## Guided tour
 
@@ -175,7 +190,7 @@ The comparison checks Reveal 5.2.3 and Lumen 1.0.0-beta20, against their source 
 
 | | Onboard | Reveal | Lumen |
 | --- | --- | --- | --- |
-| Platforms | Android | Android, iOS, desktop, web | Android, iOS, JVM, Wasm |
+| Platforms | Android, iOS, desktop | Android, iOS, desktop, web | Android, iOS, JVM, Wasm |
 | Multi-step tour state | Yes | No. The caller reveals the next target. | Yes |
 | Default card | Material 3 card, replaceable | No. The caller draws it. | Built-in tooltip |
 | Translated button text | 14 languages | No text | English, replaceable |
@@ -187,7 +202,7 @@ The comparison checks Reveal 5.2.3 and Lumen 1.0.0-beta20, against their source 
 | Intro carousel | Yes | No | No |
 | License | Apache 2.0 | MIT | Apache 2.0 |
 
-Use Reveal or Lumen if your app is Compose Multiplatform.
+Use Reveal or Lumen if your app targets the web.
 
 ## Sample
 

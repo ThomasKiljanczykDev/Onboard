@@ -12,11 +12,12 @@ For a bug, include the Onboard, Compose, and Material 3 versions and the smalles
 3. Run the checks:
 
    ```shell
-   ./gradlew detekt lint testDebugUnitTest verifyRoborazziDebug metalavaGenerateSignatureRelease
+   ./gradlew detekt lint allTests verifyRoborazziAndroidHostTest checkKotlinAbi
    ```
 
-4. If the public API changed, commit the regenerated `api.txt` files.
-5. If a screenshot changed on purpose, record the references again with `./gradlew recordRoborazziDebug`
+   `allTests` runs the iOS simulator tests on macOS only.
+4. If the public API changed, run `./gradlew updateKotlinAbi` and commit the `api/` dumps.
+5. If a screenshot changed on purpose, record the references again with `./gradlew recordRoborazziAndroidHostTest`
    and commit them.
 6. Open a pull request with a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) title.
 
@@ -43,7 +44,7 @@ A check fails the pull request when the title does not follow Conventional Commi
 
 - [DESIGN.md](DESIGN.md) records the API and build decisions. Change it in the same pull request as the code.
 - Every public declaration has KDoc.
-- Use no experimental API of another library in `src/main`.
+- Use no experimental API of another library in `commonMain`.
 - Every string resource exists in all 14 languages. Name it with the `onboard_tour_` or `onboard_intro_` prefix.
 - A user-visible change gets a test.
   Behavior tests run under Robolectric. Accessibility checks run in the sample's device tests:
