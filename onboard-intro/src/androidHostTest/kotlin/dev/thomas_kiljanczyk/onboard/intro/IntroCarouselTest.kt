@@ -5,11 +5,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.google.common.truth.Truth.assertThat
@@ -112,5 +115,20 @@ class IntroCarouselTest {
 
         composeTestRule.onNode(isHeading()).assertExists()
         composeTestRule.onNodeWithText("Title 0", useUnmergedTree = true).assertIsDisplayed()
+    }
+
+    @Test
+    fun `the controls carry the public test tags`() {
+        setCarousel(pageCount = 2)
+        composeTestRule.onNodeWithTag(IntroTestTags.SKIP).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(IntroTestTags.BACK).assertIsNotEnabled()
+        composeTestRule.onNodeWithTag(IntroTestTags.PAGE_INDICATOR).assertContentDescriptionEquals("Page 1 of 2")
+
+        composeTestRule.onNodeWithTag(IntroTestTags.NEXT).assertTextEquals("Next").performClick()
+        composeTestRule.onNodeWithTag(IntroTestTags.BACK).assertIsEnabled()
+        composeTestRule.onNodeWithTag(IntroTestTags.PAGE_INDICATOR).assertContentDescriptionEquals("Page 2 of 2")
+
+        composeTestRule.onNodeWithTag(IntroTestTags.NEXT).assertTextEquals("Get started").performClick()
+        assertThat(completed).isEqualTo(1)
     }
 }

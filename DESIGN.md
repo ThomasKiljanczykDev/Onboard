@@ -49,6 +49,14 @@ Read it before you change either.
 - The carousel picks its layout from its own size, not from `currentWindowAdaptiveInfo()`.
   An activity that handles configuration changes itself gets the window size a rotation late from that API.
 
+## Test tags
+
+- `TourTestTags` and `IntroTestTags` tag the default controls, so app tests do not match on translated text.
+  The string resources are internal, so an app cannot look the text up.
+- The tag values are public API: renaming one is a breaking change.
+- `TourTestTags.CARD` is on the host's wrapper around the `card` slot, so a custom card has it too.
+  The control tags are only in the default `TourCard`.
+
 ## Accessibility
 
 - A new step moves focus to the card and sets a pane title, "Step n of m".

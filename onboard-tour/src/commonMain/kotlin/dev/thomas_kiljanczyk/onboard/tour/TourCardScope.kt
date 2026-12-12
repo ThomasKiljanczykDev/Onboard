@@ -23,6 +23,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -85,15 +86,21 @@ public fun TourCardScope.TourCard(modifier: Modifier = Modifier) {
             ) {
                 Text(
                     text = strings.stepCounter(stepIndex + 1, stepCount),
+                    modifier = Modifier.testTag(TourTestTags.STEP_COUNTER),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = ::skip) {
+                    TextButton(onClick = ::skip, modifier = Modifier.testTag(TourTestTags.SKIP)) {
                         Text(strings.skip)
                     }
                     Spacer(Modifier.width(8.dp))
-                    Button(onClick = ::next, modifier = Modifier.initialFocus()) {
+                    Button(
+                        onClick = ::next,
+                        modifier = Modifier
+                            .testTag(TourTestTags.NEXT)
+                            .initialFocus()
+                    ) {
                         Text(if (isLastStep) strings.done else strings.next)
                     }
                 }

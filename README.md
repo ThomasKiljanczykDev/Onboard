@@ -175,6 +175,25 @@ You do these things:
 - Write each step body so that it identifies the target, for example "The search button in the top bar".
 - Give illustrations `contentDescription = null` when the page text says the same thing.
 
+## UI tests
+
+`TourTestTags` and `IntroTestTags` hold the test tags of the default controls.
+Find the controls by tag rather than by their text, which changes with the language.
+The tag values are public API and stay the same across versions.
+
+| Tag | Node |
+| --- | --- |
+| `TourTestTags.CARD` | The card of the current step, also a custom one. |
+| `TourTestTags.STEP_COUNTER` | The step counter of `TourCard`. |
+| `TourTestTags.SKIP`, `TourTestTags.NEXT` | The buttons of `TourCard`. Next reads Done on the last step. |
+| `IntroTestTags.SKIP`, `IntroTestTags.BACK`, `IntroTestTags.NEXT` | The buttons of `IntroCarousel`. Next reads Get started on the last page. |
+| `IntroTestTags.PAGE_INDICATOR` | The page indicator. Its content description is "Page n of m". |
+
+```kotlin
+composeTestRule.onNodeWithTag(TourTestTags.STEP_COUNTER).assertTextContains("1", substring = true)
+composeTestRule.onNodeWithTag(TourTestTags.NEXT).performClick()
+```
+
 ## Localization
 
 The buttons and announcements are translated into 14 languages:
