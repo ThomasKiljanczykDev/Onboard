@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
@@ -66,5 +68,21 @@ class TourHostUiTest {
 
         onNodeWithText("Title a").assertDoesNotExist()
         assertEquals(listOf(false), finishes)
+    }
+
+    @Test
+    fun theCardControlsCarryTheTestTags() = runComposeUiTest {
+        setTour()
+        onNodeWithTag(TourTestTags.CARD).assertIsDisplayed()
+        onNodeWithTag(TourTestTags.STEP_COUNTER).assertTextEquals("1 of 2")
+        onNodeWithTag(TourTestTags.SKIP).assertIsDisplayed()
+
+        onNodeWithTag(TourTestTags.NEXT).assertTextEquals("Next").performClick()
+        onNodeWithTag(TourTestTags.STEP_COUNTER).assertTextEquals("2 of 2")
+
+        onNodeWithTag(TourTestTags.NEXT).assertTextEquals("Done").performClick()
+        waitForIdle()
+        onNodeWithTag(TourTestTags.CARD).assertDoesNotExist()
+        assertEquals(listOf(true), finishes)
     }
 }

@@ -4,9 +4,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runComposeUiTest
@@ -50,5 +53,21 @@ class IntroCarouselUiTest {
         onNodeWithText("Skip").performClick()
         waitForIdle()
         assertEquals(1, skipped)
+    }
+
+    @Test
+    fun theControlsCarryTheTestTags() = runComposeUiTest {
+        setCarousel()
+        onNodeWithTag(IntroTestTags.SKIP).assertIsDisplayed()
+        onNodeWithTag(IntroTestTags.BACK).assertIsNotEnabled()
+        onNodeWithTag(IntroTestTags.PAGE_INDICATOR).assertContentDescriptionEquals("Page 1 of 2")
+
+        onNodeWithTag(IntroTestTags.NEXT).assertTextEquals("Next").performClick()
+        onNodeWithTag(IntroTestTags.BACK).assertIsEnabled()
+        onNodeWithTag(IntroTestTags.PAGE_INDICATOR).assertContentDescriptionEquals("Page 2 of 2")
+
+        onNodeWithTag(IntroTestTags.NEXT).assertTextEquals("Get started").performClick()
+        waitForIdle()
+        assertEquals(1, completed)
     }
 }

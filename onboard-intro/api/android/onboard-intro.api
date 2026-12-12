@@ -44,3 +44,12 @@ public final class dev/thomas_kiljanczyk/onboard/intro/IntroStrings {
 	public final fun getSkip ()Ljava/lang/String;
 }
 
+public final class dev/thomas_kiljanczyk/onboard/intro/IntroTestTags {
+	public static final field $stable I
+	public static final field BACK Ljava/lang/String;
+	public static final field INSTANCE Ldev/thomas_kiljanczyk/onboard/intro/IntroTestTags;
+	public static final field NEXT Ljava/lang/String;
+	public static final field PAGE_INDICATOR Ljava/lang/String;
+	public static final field SKIP Ljava/lang/String;
+}
+

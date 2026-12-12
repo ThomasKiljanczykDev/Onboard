@@ -112,6 +112,17 @@ final object dev.thomas_kiljanczyk.onboard.tour/TourDefaults { // dev.thomas_kil
     final fun strings(androidx.compose.runtime/Composer?, kotlin/Int): dev.thomas_kiljanczyk.onboard.tour/TourStrings // dev.thomas_kiljanczyk.onboard.tour/TourDefaults.strings|strings(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 }
 
+final object dev.thomas_kiljanczyk.onboard.tour/TourTestTags { // dev.thomas_kiljanczyk.onboard.tour/TourTestTags|null[0]
+    final const val CARD // dev.thomas_kiljanczyk.onboard.tour/TourTestTags.CARD|{}CARD[0]
+        final fun <get-CARD>(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourTestTags.CARD.<get-CARD>|<get-CARD>(){}[0]
+    final const val NEXT // dev.thomas_kiljanczyk.onboard.tour/TourTestTags.NEXT|{}NEXT[0]
+        final fun <get-NEXT>(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourTestTags.NEXT.<get-NEXT>|<get-NEXT>(){}[0]
+    final const val SKIP // dev.thomas_kiljanczyk.onboard.tour/TourTestTags.SKIP|{}SKIP[0]
+        final fun <get-SKIP>(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourTestTags.SKIP.<get-SKIP>|<get-SKIP>(){}[0]
+    final const val STEP_COUNTER // dev.thomas_kiljanczyk.onboard.tour/TourTestTags.STEP_COUNTER|{}STEP_COUNTER[0]
+        final fun <get-STEP_COUNTER>(): kotlin/String // dev.thomas_kiljanczyk.onboard.tour/TourTestTags.STEP_COUNTER.<get-STEP_COUNTER>|<get-STEP_COUNTER>(){}[0]
+}
+
 final val dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_resources_Res_array$stableprop[0]
 final val dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_resources_Res_drawable$stableprop[0]
 final val dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop // dev.thomas_kiljanczyk.onboard.tour.resources/dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_resources_Res_font$stableprop[0]
@@ -123,6 +134,7 @@ final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_
 final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop[0]
 final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop[0]
 final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop[0]
+final val dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourTestTags$stableprop // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourTestTags$stableprop|#static{}dev_thomas_kiljanczyk_onboard_tour_TourTestTags$stableprop[0]
 
 final fun (androidx.compose.ui/Modifier).dev.thomas_kiljanczyk.onboard.tour/tourAnchor(kotlin/Any): androidx.compose.ui/Modifier // dev.thomas_kiljanczyk.onboard.tour/tourAnchor|tourAnchor@androidx.compose.ui.Modifier(kotlin.Any){}[0]
 final fun (androidx.compose.ui/Modifier).dev.thomas_kiljanczyk.onboard.tour/tourSpotlight(kotlin/Any, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Shape = ...): androidx.compose.ui/Modifier // dev.thomas_kiljanczyk.onboard.tour/tourSpotlight|tourSpotlight@androidx.compose.ui.Modifier(kotlin.Any;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Shape){}[0]
@@ -137,4 +149,5 @@ final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_
 final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_TourState$stableprop_getter(){}[0]
 final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_TourStep$stableprop_getter(){}[0]
 final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_TourStrings$stableprop_getter(){}[0]
+final fun dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourTestTags$stableprop_getter(): kotlin/Int // dev.thomas_kiljanczyk.onboard.tour/dev_thomas_kiljanczyk_onboard_tour_TourTestTags$stableprop_getter|dev_thomas_kiljanczyk_onboard_tour_TourTestTags$stableprop_getter(){}[0]
 final fun dev.thomas_kiljanczyk.onboard.tour/rememberTourState(kotlin.collections/List<dev.thomas_kiljanczyk.onboard.tour/TourStep>, androidx.compose.runtime/Composer?, kotlin/Int): dev.thomas_kiljanczyk.onboard.tour/TourState // dev.thomas_kiljanczyk.onboard.tour/rememberTourState|rememberTourState(kotlin.collections.List<dev.thomas_kiljanczyk.onboard.tour.TourStep>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]

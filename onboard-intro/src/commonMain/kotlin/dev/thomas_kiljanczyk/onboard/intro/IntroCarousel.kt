@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
@@ -83,7 +84,7 @@ public fun IntroCarousel(
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    TextButton(onClick = onSkip) {
+                    TextButton(onClick = onSkip, modifier = Modifier.testTag(IntroTestTags.SKIP)) {
                         Text(strings.skip)
                     }
                 }
@@ -107,7 +108,8 @@ public fun IntroCarousel(
                     PageIndicator(
                         pageCount = pageCount,
                         progress = { pagerState.currentPage + pagerState.currentPageOffsetFraction },
-                        announcement = strings.pageAnnouncement(pagerState.currentPage + 1, pageCount)
+                        announcement = strings.pageAnnouncement(pagerState.currentPage + 1, pageCount),
+                        modifier = Modifier.testTag(IntroTestTags.PAGE_INDICATOR)
                     )
 
                     Row(
@@ -120,6 +122,7 @@ public fun IntroCarousel(
                                     pagerState.animateScrollToPage(pagerState.currentPage - 1)
                                 }
                             },
+                            modifier = Modifier.testTag(IntroTestTags.BACK),
                             enabled = pagerState.currentPage > 0
                         ) {
                             Text(strings.previous)
@@ -150,7 +153,7 @@ public fun IntroCarousel(
 private fun NextButton(isLast: Boolean, strings: IntroStrings, onClick: () -> Unit) {
     val labelFadeSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
     val labelSizeSpec = MaterialTheme.motionScheme.fastSpatialSpec<IntSize>()
-    Button(onClick = onClick) {
+    Button(onClick = onClick, modifier = Modifier.testTag(IntroTestTags.NEXT)) {
         // Animated so the button width does not snap on the last page.
         AnimatedContent(
             targetState = isLast,

@@ -115,3 +115,12 @@ public final class dev/thomas_kiljanczyk/onboard/tour/TourStrings {
 	public final fun getStepCounter ()Lkotlin/jvm/functions/Function2;
 }
 
+public final class dev/thomas_kiljanczyk/onboard/tour/TourTestTags {
+	public static final field $stable I
+	public static final field CARD Ljava/lang/String;
+	public static final field INSTANCE Ldev/thomas_kiljanczyk/onboard/tour/TourTestTags;
+	public static final field NEXT Ljava/lang/String;
+	public static final field SKIP Ljava/lang/String;
+	public static final field STEP_COUNTER Ljava/lang/String;
+}
+

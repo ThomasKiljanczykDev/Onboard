@@ -43,6 +43,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
@@ -239,7 +240,15 @@ private fun TourOverlayContent(
 
         val cardMaxWidth = with(density) { TourDefaults.CardMaxWidth.roundToPx() }
         Layout(
-            content = { Box(Modifier.padding(horizontal = CARD_HORIZONTAL_MARGIN)) { scope.card() } },
+            content = {
+                Box(
+                    Modifier
+                        .padding(horizontal = CARD_HORIZONTAL_MARGIN)
+                        .testTag(TourTestTags.CARD)
+                ) {
+                    scope.card()
+                }
+            },
             modifier = Modifier.fillMaxSize()
         ) { measurables, constraints ->
             val cardConstraints = Constraints(
