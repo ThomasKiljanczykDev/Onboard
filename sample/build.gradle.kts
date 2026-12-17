@@ -48,6 +48,11 @@ android {
     }
 }
 
+tasks.withType<Test>().configureEach {
+    // Robolectric's Conscrypt loads a native library.
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+}
+
 roborazzi {
     outputDir.set(file("src/test/screenshots"))
 }

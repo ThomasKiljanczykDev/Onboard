@@ -84,9 +84,6 @@ kotlin {
         getByName("skikoTest").dependencies {
             implementation(libs.jetbrains.compose.ui.test)
         }
-        jvmTest.dependencies {
-            implementation(compose.desktop.currentOs)
-        }
         androidMain.dependencies {
             // Activity 1.12+ provides the navigation event dispatcher that back handling needs.
             implementation(libs.androidx.activity.compose)
@@ -102,6 +99,11 @@ kotlin {
             implementation(libs.androidx.compose.ui.test.manifest)
         }
     }
+}
+
+tasks.withType<Test>().configureEach {
+    // Skiko and Conscrypt load native libraries.
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
 
 compose.resources {
