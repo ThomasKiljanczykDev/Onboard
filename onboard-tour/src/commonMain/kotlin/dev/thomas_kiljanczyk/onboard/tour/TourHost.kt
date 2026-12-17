@@ -43,6 +43,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -201,6 +202,9 @@ private fun TourOverlayContent(
     val localAnchors = anchorBounds.map { it.translate(-rootOffset.x, -rootOffset.y) }
 
     val safeInsets = WindowInsets.safeDrawing.asPaddingValues()
+    val layoutDirection = LocalLayoutDirection.current
+    val insetLeft = with(density) { safeInsets.calculateLeftPadding(layoutDirection).toPx() }
+    val insetRight = with(density) { safeInsets.calculateRightPadding(layoutDirection).toPx() }
     val insetTop = with(density) { safeInsets.calculateTopPadding().toPx() }
     val insetBottom = with(density) { safeInsets.calculateBottomPadding().toPx() }
 
@@ -208,7 +212,6 @@ private fun TourOverlayContent(
         Modifier
             .fillMaxSize()
             .onGloballyPositioned { rootOffset = it.positionOnScreen() }
-            .consumeAllPointerInput(key = step)
             .onPreviewKeyEvent {
                 if (it.key == Key.Escape && it.type == KeyEventType.KeyUp) {
                     state.skip()
@@ -222,7 +225,8 @@ private fun TourOverlayContent(
                 paneTitle = strings.stepAnnouncement(scope.stepIndex + 1, scope.stepCount)
             }
     ) {
-        Canvas(Modifier.fillMaxSize()) {
+        // Not on the parent: consuming there cancels the card's scroll before it passes touch slop.
+        Canvas(Modifier.fillMaxSize().consumeAllPointerInput(key = step)) {
             val cutouts = if (step.anchorInPopup) emptyList() else localAnchors
             // Non-zero fill unions overlapping spotlights; even-odd would dim where they overlap.
             val spotlights = Path().apply {
@@ -252,7 +256,7 @@ private fun TourOverlayContent(
             modifier = Modifier.fillMaxSize()
         ) { measurables, constraints ->
             val cardConstraints = Constraints(
-                maxWidth = minOf(cardMaxWidth, constraints.maxWidth),
+                maxWidth = (constraints.maxWidth - insetLeft - insetRight).toInt().coerceIn(0, cardMaxWidth),
                 maxHeight = (constraints.maxHeight - insetTop - insetBottom).toInt().coerceAtLeast(0)
             )
             val placeable = measurables.first().measure(cardConstraints)
@@ -262,7 +266,9 @@ private fun TourOverlayContent(
                 cardHeight = placeable.height.toFloat(),
                 containerWidth = constraints.maxWidth.toFloat(),
                 containerHeight = constraints.maxHeight.toFloat(),
+                insetLeft = insetLeft,
                 insetTop = insetTop,
+                insetRight = insetRight,
                 insetBottom = insetBottom,
                 gap = cardGap,
                 position = step.cardPosition

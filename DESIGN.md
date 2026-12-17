@@ -39,6 +39,9 @@ Read it before you change either.
 - **A popup target uses `anchorInPopup` and `tourSpotlight`.**
   A popup is a separate window above the scrim, so the host cannot cut a hole for it.
   The step fills the target instead, and the card avoids the anchor.
+- **The card keeps its anchor uncovered when it can.**
+  `Auto` tries below, above, right, then left of the anchor.
+  `Top` and `Bottom` are preferences: a pinned card that would cover the anchor uses the `Auto` placement if that one is clear.
 - **The card is a slot.**
   `TourCard` is the Material 3 default. `TourCardScope` gives a custom card everything the default uses.
 

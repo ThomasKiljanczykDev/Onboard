@@ -1,5 +1,6 @@
 package dev.thomas_kiljanczyk.onboard.tour
 
+import android.view.View
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -20,18 +21,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
@@ -44,7 +49,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.common.truth.Truth.assertThat
 import org.junit.Rule
 import org.junit.Test
@@ -428,11 +437,70 @@ class TourHostTest {
             .assertExists()
     }
 
+    private fun tallStep() = TourStep(
+        key = A,
+        title = { Text("Title $A") },
+        body = {
+            Column {
+                Spacer(Modifier.height(800.dp))
+                Text(BODY_END)
+            }
+        }
+    )
+
+    @Test
+    @Config(qualifiers = "w800dp-h360dp-land")
+    fun `a card taller than the screen keeps the counter and the buttons on screen`() {
+        setContent(running(tallStep(), step(B))) { Anchor(A) }
+
+        composeTestRule.onNodeWithTag(TourTestTags.STEP_COUNTER).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TourTestTags.SKIP).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TourTestTags.NEXT).assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h360dp-land")
+    fun `a card taller than the screen scrolls its body by touch`() {
+        setContent(running(tallStep())) { Anchor(A) }
+        composeTestRule.onNodeWithText(BODY_END).assertIsNotDisplayed()
+
+        composeTestRule.onNodeWithTag(TourTestTags.CARD)
+            .performTouchInput { swipeUp(startY = centerY, endY = centerY - 2_000f) }
+
+        composeTestRule.onNodeWithText(BODY_END).assertIsDisplayed()
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h360dp-land-mdpi")
+    fun `the card stays clear of system bars at the sides`() {
+        lateinit var view: View
+        val state = running(step(A))
+        setContent(state) {
+            view = LocalView.current
+            Box(Modifier.fillMaxSize()) {
+                Box(Modifier.align(Alignment.TopEnd).size(48.dp).tourAnchor(A))
+            }
+        }
+
+        composeTestRule.runOnUiThread {
+            val insets = WindowInsetsCompat.Builder()
+                .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 120, 0))
+                .build()
+            ViewCompat.dispatchApplyWindowInsets(view, insets)
+        }
+        composeTestRule.waitForIdle()
+
+        val root = composeTestRule.onRoot().getBoundsInRoot()
+        val card = composeTestRule.onNodeWithTag(TourTestTags.CARD).getBoundsInRoot()
+        assertThat(card.right.value).isAtMost(root.right.value - 120)
+    }
+
     private companion object {
         const val A = "a"
         const val B = "b"
         const val C = "c"
         const val BEHIND = "Behind the overlay"
         const val MENU_ITEM = "Import"
+        const val BODY_END = "End of the body"
     }
 }

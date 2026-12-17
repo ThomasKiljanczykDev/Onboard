@@ -1,6 +1,8 @@
 package dev.thomas_kiljanczyk.onboard.tour
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import kotlin.jvm.JvmInline
 import kotlin.math.max
 import kotlin.math.min
@@ -16,13 +18,13 @@ public value class TourCardPosition private constructor(private val value: Int) 
 
     /** The available positions. */
     public companion object {
-        /** Beside the anchor: below it when there is room, otherwise above. */
+        /** Beside the anchor: below it when there is room, otherwise above, to its right or to its left. */
         public val Auto: TourCardPosition = TourCardPosition(0)
 
-        /** Top of the content area, for a popup that expands upward. */
+        /** Top of the content area, for a popup that expands upward. Yields to [Auto] to keep the anchor uncovered. */
         public val Top: TourCardPosition = TourCardPosition(1)
 
-        /** Bottom of the content area, for a popup that drops down. */
+        /** Bottom of the content area, for a popup that drops down. Yields to [Auto] to keep the anchor uncovered. */
         public val Bottom: TourCardPosition = TourCardPosition(2)
     }
 }
@@ -30,8 +32,8 @@ public value class TourCardPosition private constructor(private val value: Int) 
 internal object TourCardPlacement {
 
     /**
-     * Prefers below the anchor, falls back to above, and centers horizontally on it.
-     * A card that fits on neither side is clamped into the content area over the anchor.
+     * Prefers below the anchor, then above, centered horizontally on it, then right and left, centered vertically.
+     * A card that fits on no side is clamped into the content area over the anchor.
      */
     @Suppress("LongParameterList") // Plain numbers keep the rules testable without a Compose rule.
     fun offsetFor(
@@ -56,15 +58,28 @@ internal object TourCardPlacement {
         // A pinned card still centers on the anchor, so it stays associated with what it describes.
         val x = anchor?.let { clamp(it.center.x - cardWidth / 2f, minX, maxX) } ?: centeredX
 
-        val y = when {
-            position == TourCardPosition.Top -> minY
-            position == TourCardPosition.Bottom -> maxY
-            anchor == null -> centeredY
-            anchor.bottom + gap + cardHeight <= containerHeight - insetBottom -> anchor.bottom + gap
-            anchor.top - gap - cardHeight >= insetTop -> anchor.top - gap - cardHeight
-            else -> centeredY
+        val auto = if (anchor == null) {
+            x to centeredY
+        } else {
+            val besideY = clamp(anchor.center.y - cardHeight / 2f, minY, maxY)
+            val fitting = listOf(
+                (x to anchor.bottom + gap) to (anchor.bottom + gap + cardHeight <= containerHeight - insetBottom),
+                (x to anchor.top - gap - cardHeight) to (anchor.top - gap - cardHeight >= insetTop),
+                (anchor.right + gap to besideY) to (anchor.right + gap + cardWidth <= containerWidth - insetRight),
+                (anchor.left - gap - cardWidth to besideY) to (anchor.left - gap - cardWidth >= insetLeft)
+            ).firstOrNull { it.second }?.first ?: (x to centeredY)
+            fitting.first to clamp(fitting.second, minY, maxY)
         }
-        return x to clamp(y, minY, maxY)
+        val pinned = when (position) {
+            TourCardPosition.Top -> x to minY
+            TourCardPosition.Bottom -> x to maxY
+            else -> return auto
+        }
+
+        fun covers(offset: Pair<Float, Float>) = anchor != null &&
+            anchor.overlaps(Rect(Offset(offset.first, offset.second), Size(cardWidth, cardHeight)))
+
+        return if (covers(pinned) && !covers(auto)) auto else pinned
     }
 
     private fun clamp(value: Float, minValue: Float, maxValue: Float): Float = min(max(value, minValue), maxValue)
