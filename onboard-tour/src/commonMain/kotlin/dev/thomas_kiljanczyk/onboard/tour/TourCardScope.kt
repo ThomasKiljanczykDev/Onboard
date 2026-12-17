@@ -59,24 +59,27 @@ public interface TourCardScope {
 /**
  * The default tour card: [TourStep.title], [TourStep.body], a step counter, and Skip and Next buttons.
  * Next reads Done on the last step and takes the initial keyboard focus.
- * The content scrolls when it is taller than the space available.
+ * The title and body scroll when the card is taller than the space available. The counter and buttons stay in place.
  */
 @Composable
 public fun TourCardScope.TourCard(modifier: Modifier = Modifier) {
     ElevatedCard(modifier) {
-        Column(
-            Modifier
-                .verticalScroll(rememberScrollState())
-                .padding(20.dp)
-        ) {
-            Box(Modifier.semantics { heading() }) {
-                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-                    ProvideTextStyle(MaterialTheme.typography.titleMedium) { step.title() }
+        Column(Modifier.padding(20.dp)) {
+            Column(
+                Modifier
+                    .weight(1f, fill = false)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+            ) {
+                Box(Modifier.semantics { heading() }) {
+                    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
+                        ProvideTextStyle(MaterialTheme.typography.titleMedium) { step.title() }
+                    }
                 }
-            }
-            Spacer(Modifier.height(8.dp))
-            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
-                ProvideTextStyle(MaterialTheme.typography.bodyMedium) { step.body() }
+                Spacer(Modifier.height(8.dp))
+                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
+                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) { step.body() }
+                }
             }
             Spacer(Modifier.height(16.dp))
             Row(

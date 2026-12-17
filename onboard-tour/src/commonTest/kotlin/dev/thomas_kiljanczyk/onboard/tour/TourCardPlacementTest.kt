@@ -117,6 +117,52 @@ class TourCardPlacementTest {
     }
 
     @Test
+    fun aTallAnchorOnTheLeftPlacesTheCardToItsRight() {
+        val anchor = Rect(Offset(40f, 200f), Size(300f, 1600f))
+
+        val (x, y) = place(anchor)
+
+        assertEquals(anchor.right + 16f, x)
+        assertEquals(anchor.center.y - cardHeight / 2f, y)
+    }
+
+    @Test
+    fun aTallAnchorOnTheRightPlacesTheCardToItsLeft() {
+        val anchor = Rect(Offset(660f, 200f), Size(300f, 1600f))
+
+        val (x, _) = place(anchor)
+
+        assertEquals(anchor.left - 16f - cardWidth, x)
+    }
+
+    @Test
+    fun anAnchorWithoutRoomOnAnySideGetsACentredCard() {
+        val anchor = Rect(Offset(300f, 200f), Size(400f, 1600f))
+
+        val (_, y) = place(anchor)
+
+        assertEquals((containerHeight - cardHeight) / 2f, y)
+    }
+
+    @Test
+    fun aForcedPositionThatWouldCoverTheAnchorYieldsToAClearOne() {
+        val anchor = Rect(Offset(40f, 1800f), Size(300f, 100f))
+
+        val (_, y) = place(anchor, position = TourCardPosition.Bottom)
+
+        assertEquals(anchor.top - 16f - cardHeight, y)
+    }
+
+    @Test
+    fun aForcedPositionIsKeptWhenEveryPlacementCoversTheAnchor() {
+        val anchor = Rect(Offset(0f, 100f), Size(1000f, 1850f))
+
+        val (_, y) = place(anchor, position = TourCardPosition.Bottom)
+
+        assertEquals(containerHeight - cardHeight, y)
+    }
+
+    @Test
     fun anchorlessStepsAreCentred() {
         val (x, y) = place(anchor = null)
 
