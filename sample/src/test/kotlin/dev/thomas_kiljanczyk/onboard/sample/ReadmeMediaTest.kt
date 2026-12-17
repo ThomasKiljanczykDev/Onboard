@@ -8,9 +8,12 @@ import androidx.compose.ui.test.performClick
 import com.github.takahirom.roborazzi.ExperimentalRoborazziApi
 import com.github.takahirom.roborazzi.RoboVideoOptions
 import com.github.takahirom.roborazzi.recordScreenRoboVideo
+import com.github.takahirom.roborazzi.roborazziSystemPropertyTaskType
 import dev.thomas_kiljanczyk.onboard.tour.TourHost
 import dev.thomas_kiljanczyk.onboard.tour.rememberTourState
 import java.io.File
+import org.junit.Assume.assumeTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,6 +35,12 @@ class ReadmeMediaTest {
     val composeTestRule = createAndroidComposeRule<ComponentActivity>()
 
     private val options = RoboVideoOptions(fps = 10, settleTimeoutMillis = 1_000)
+
+    // GIF palettes differ between macOS and Linux in most pixels of a frame, so these files cannot be verified on CI.
+    @Before
+    fun assumeRecording() {
+        assumeTrue(roborazziSystemPropertyTaskType().isRecording())
+    }
 
     @Test
     fun intro() {
