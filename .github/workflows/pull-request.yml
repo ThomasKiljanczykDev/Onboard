@@ -54,7 +54,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
-          python-version: '3.13'
+          python-version: '3.15'
           cache: pip
           cache-dependency-path: .github/release-requirements.txt
       - name: Install git-cliff
