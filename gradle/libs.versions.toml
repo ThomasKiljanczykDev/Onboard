@@ -1,7 +1,7 @@
 [versions]
 androidGradlePlugin = "9.5.3"
 kotlin = "2.5.0"
-detekt = "2.0.0-alpha.7"
+detekt = "2.0.0-alpha.8"
 detektComposeRules = "0.6.10"
 dokka = "2.3.1"
 mavenPublish = "0.37.0"
