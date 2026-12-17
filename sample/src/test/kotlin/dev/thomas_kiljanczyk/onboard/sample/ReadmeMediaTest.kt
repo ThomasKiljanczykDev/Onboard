@@ -19,7 +19,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Renders the README animations into `docs/images`. Runs only in record mode:
+ * Renders the README animations into `docs/images`. Verify tasks compare them with the committed files.
+ * To record them again:
  * `./gradlew :sample:recordRoborazziDebug --tests '*ReadmeMediaTest*'`.
  */
 @OptIn(ExperimentalRoborazziApi::class)
