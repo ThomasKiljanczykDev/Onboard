@@ -1,7 +1,10 @@
 package dev.thomas_kiljanczyk.onboard.tour
 
 import android.view.View
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
@@ -35,12 +39,14 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -60,6 +66,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -70,6 +77,7 @@ class TourHostTest {
 
     private val finishes = mutableListOf<Boolean>()
     private val entered = mutableListOf<Any>()
+    private lateinit var backDispatcher: OnBackPressedDispatcher
 
     private fun step(
         key: Any,
@@ -157,6 +165,65 @@ class TourHostTest {
         composeTestRule.onNodeWithText("Done").performClick()
         assertThat(state.isRunning).isFalse()
         assertThat(finishes).containsExactly(true)
+    }
+
+    @Test
+    fun `dropping the current step finishes as not completed`() {
+        val state = running(step(A), step(B), index = 1)
+        setContent(state) { Anchor(B) }
+
+        state.steps = listOf(step(A))
+        composeTestRule.waitForIdle()
+
+        assertThat(state.currentIndex).isEqualTo(-1)
+        assertThat(finishes).containsExactly(false)
+    }
+
+    @Test
+    fun `a restored index past the last step finishes as not completed`() {
+        var steps = listOf(step(A), step(B))
+        lateinit var state: TourState
+        val restoration = StateRestorationTester(composeTestRule)
+        restoration.setContent {
+            state = rememberTourState(steps)
+            MaterialTheme {
+                TourHost(state = state, onFinish = { finishes += it }) { Anchor(B) }
+            }
+        }
+        composeTestRule.runOnIdle { state.start(1) }
+        composeTestRule.waitForIdle()
+
+        steps = listOf(step(A))
+        restoration.emulateSavedInstanceStateRestore()
+        composeTestRule.waitForIdle()
+
+        assertThat(state.currentIndex).isEqualTo(-1)
+        assertThat(finishes).containsExactly(false)
+    }
+
+    @Test
+    fun `a tour resumes when steps that were cleared arrive again`() {
+        val all = listOf(step(A), step(B))
+        val state = TourState(all).apply { start(1) }
+        setContent(state) { Anchor(B) }
+
+        state.steps = emptyList()
+        composeTestRule.waitForIdle()
+        state.steps = all
+
+        composeTestRule.onNodeWithText("Title $B").assertIsDisplayed()
+        assertThat(finishes).isEmpty()
+    }
+
+    @Test
+    fun `replacing the steps of a stopped tour reports nothing`() {
+        val state = TourState(listOf(step(A), step(B)))
+        setContent(state) { Anchor(A) }
+
+        state.steps = listOf(step(A))
+        composeTestRule.waitForIdle()
+
+        assertThat(finishes).isEmpty()
     }
 
     @Test
@@ -435,6 +502,124 @@ class TourHostTest {
         composeTestRule
             .onNode(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Step 2 of 2"))
             .assertExists()
+    }
+
+    /** A tour on [A] followed by a step on [B], whose anchor the content never composes unless told to. */
+    private fun advanceToWaitingStep(
+        content: @Composable () -> Unit = {},
+        keyboard: Boolean = false,
+        onContentClick: () -> Unit = {}
+    ): TourState {
+        composeTestRule.mainClock.autoAdvance = false
+        val state = running(step(A), step(B), step(C, anchor = null))
+        composeTestRule.setContent {
+            backDispatcher = checkNotNull(LocalOnBackPressedDispatcherOwner.current).onBackPressedDispatcher
+            if (keyboard) {
+                val inputModeManager = LocalInputModeManager.current
+                LaunchedEffect(Unit) { inputModeManager.requestInputMode(InputMode.Keyboard) }
+            }
+            MaterialTheme {
+                TourHost(state = state, onFinish = { finishes += it }, scrimColor = Color.Black) {
+                    Box(Modifier.fillMaxSize().background(Color.White).clickable(onClick = onContentClick)) {
+                        Anchor(A)
+                        content()
+                    }
+                }
+            }
+        }
+        composeTestRule.mainClock.advanceTimeBy(1_000)
+        state.next()
+        Snapshot.sendApplyNotifications()
+        composeTestRule.mainClock.advanceTimeBy(100)
+        return state
+    }
+
+    private fun bottomCornerColor(): Color {
+        val pixels = composeTestRule.onRoot().captureToImage().toPixelMap()
+        return pixels[pixels.width - 1, pixels.height - 1]
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `the scrim stays up while the next step waits for its anchor`() {
+        var anchorShown by mutableStateOf(false)
+        advanceToWaitingStep(content = { if (anchorShown) Anchor(B) })
+
+        assertThat(bottomCornerColor()).isEqualTo(Color.Black)
+        composeTestRule.onNodeWithTag(TourTestTags.CARD).assertDoesNotExist()
+
+        anchorShown = true
+        Snapshot.sendApplyNotifications()
+        composeTestRule.mainClock.advanceTimeBy(32)
+
+        // No second fade: the scrim is opaque on the frames right after the anchor appears.
+        assertThat(bottomCornerColor()).isEqualTo(Color.Black)
+        composeTestRule.onNodeWithText("Title $B").assertIsDisplayed()
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `the scrim stays up while a step with a missing anchor is skipped`() {
+        val state = advanceToWaitingStep()
+
+        assertThat(bottomCornerColor()).isEqualTo(Color.Black)
+
+        composeTestRule.mainClock.advanceTimeBy(300)
+
+        assertThat(state.currentIndex).isEqualTo(2)
+        assertThat(bottomCornerColor()).isEqualTo(Color.Black)
+        composeTestRule.onNodeWithText("Title $C").assertIsDisplayed()
+    }
+
+    @Test
+    fun `touches do not reach the content while a step waits for its anchor`() {
+        var contentClicks = 0
+        advanceToWaitingStep(onContentClick = { contentClicks++ })
+
+        composeTestRule.onRoot().performTouchInput { click(bottomRight - Offset(10f, 10f)) }
+        composeTestRule.mainClock.advanceTimeBy(32)
+
+        assertThat(contentClicks).isEqualTo(0)
+    }
+
+    @Test
+    fun `Escape skips the tour while a step waits for its anchor`() {
+        val state = advanceToWaitingStep(keyboard = true)
+
+        composeTestRule.onRoot().performKeyInput { pressKey(Key.Escape) }
+
+        assertThat(state.isRunning).isFalse()
+        assertThat(finishes).containsExactly(false)
+    }
+
+    @Test
+    fun `Back skips the tour while a step waits for its anchor`() {
+        val state = advanceToWaitingStep()
+
+        composeTestRule.runOnUiThread { backDispatcher.onBackPressed() }
+
+        assertThat(state.isRunning).isFalse()
+        assertThat(finishes).containsExactly(false)
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun `the scrim is not shown before the first step with an anchor`() {
+        composeTestRule.mainClock.autoAdvance = false
+        val state = running(step(A), step(B))
+        composeTestRule.setContent {
+            MaterialTheme {
+                TourHost(state = state, scrimColor = Color.Black) {
+                    Box(Modifier.fillMaxSize().background(Color.White))
+                }
+            }
+        }
+
+        repeat(10) {
+            composeTestRule.mainClock.advanceTimeBy(100)
+            assertThat(bottomCornerColor()).isEqualTo(Color.White)
+        }
+        assertThat(state.isRunning).isFalse()
     }
 
     private fun tallStep() = TourStep(

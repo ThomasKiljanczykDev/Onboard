@@ -135,6 +135,7 @@ DropdownMenu(expanded = menuOpen || tourStep?.anchor == Anchor.Settings, onDismi
 - To keep the tour in a `ViewModel`, construct `TourState(steps)` there and pass it to `TourHost`.
 - `TourState.next()` and `TourState.skip()` drive the tour from code.
 - `onFinish` receives `true` when the user finishes the last step, and `false` when the user skips.
+  It also receives `false` when a new, shorter list of steps no longer reaches the current one.
 
 ### Custom card
 

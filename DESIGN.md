@@ -25,6 +25,10 @@ Read it before you change either.
   Steps hold composable lambdas, so they are never saved: the app passes them again after process death.
 - **Title and body are composable slots.**
   The app decides how text is styled, formatted, and localized.
+- **Steps that no longer reach the current index end the tour as not completed.**
+  This covers replaced steps and a restored index, so `currentIndex` returns to -1 and `onFinish` runs.
+  The host ends it, because a `TourState` without a host has no `onFinish`.
+  An empty list is the exception: it reads as steps that are not there yet, and the tour waits for them.
 - **The host provides `LocalTourState`.**
   Screens read the current step from it, for example to hold a menu open.
   The library has no per-container expansion API.
@@ -36,6 +40,11 @@ Read it before you change either.
   The delay covers navigation and first layout.
   A step whose anchors are only partly laid out after the delay shows with those that are.
   `keepWhenAnchorMissing` opts out of the skip.
+- **The scrim stays up between steps.**
+  While a step waits for its anchor, the host keeps the content dimmed and blocked, and hides the spotlight and card.
+  Back and Escape still skip the tour.
+  Before the first step of a run is ready, nothing is dimmed or blocked,
+  so a tour whose anchors are all missing never shows.
 - **A popup target uses `anchorInPopup` and `tourSpotlight`.**
   A popup is a separate window above the scrim, so the host cannot cut a hole for it.
   The step fills the target instead, and the card avoids the anchor.

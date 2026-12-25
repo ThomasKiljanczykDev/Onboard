@@ -19,7 +19,9 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,6 +31,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+
+private val ExpandedWidth = 840.dp
+private val MediumHeight = 480.dp
 
 /** Receiver of the [IntroCarousel] page slot. */
 @Stable
@@ -43,6 +48,26 @@ public interface IntroPageScope {
     /** The size [IntroPage] gives its illustration. */
     public val illustrationSize: Dp
 }
+
+@Composable
+internal fun rememberIntroPageScope(width: Dp, height: Dp): IntroPageScope =
+    remember(width, height) { layoutScope(width, height) }
+
+private fun layoutScope(width: Dp, height: Dp): IntroPageScope {
+    val isHeightCompact = height < MediumHeight
+    val isSideBySide = width >= ExpandedWidth || isHeightCompact
+    return LayoutScope(
+        isSideBySide = isSideBySide,
+        illustrationSize = when {
+            isHeightCompact -> 96.dp
+            isSideBySide -> 180.dp
+            else -> 128.dp
+        }
+    )
+}
+
+@Immutable
+private data class LayoutScope(override val isSideBySide: Boolean, override val illustrationSize: Dp) : IntroPageScope
 
 /**
  * The default page layout: an illustration, a title, and a body.

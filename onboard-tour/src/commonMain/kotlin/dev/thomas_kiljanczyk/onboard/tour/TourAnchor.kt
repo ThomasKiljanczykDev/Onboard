@@ -33,31 +33,43 @@ public fun Modifier.tourAnchor(key: Any): Modifier = this then TourAnchorElement
 @Stable
 internal class TourAnchorRegistry {
     private val bounds = mutableStateMapOf<Any, Rect>()
-    private val scrollers = mutableMapOf<Any, suspend () -> Unit>()
+
+    // Elements can share a key while both are composed. The last positioned one is last.
+    private val anchors = mutableMapOf<Any, LinkedHashMap<Any, Anchor>>()
 
     operator fun get(key: Any): Rect? = bounds[key]
 
-    fun update(key: Any, rect: Rect) {
+    operator fun contains(key: Any): Boolean = key in bounds
+
+    fun update(key: Any, owner: Any, rect: Rect, scroller: suspend () -> Unit = {}) {
         // An attached but unmeasured element would put the spotlight in the top-left corner.
         if (rect.width <= 0f || rect.height <= 0f) {
+            remove(key, owner)
+            return
+        }
+        val owners = anchors.getOrPut(key) { LinkedHashMap() }
+        owners.remove(owner)
+        owners[owner] = Anchor(rect, scroller)
+        bounds[key] = rect
+    }
+
+    fun remove(key: Any, owner: Any) {
+        val owners = anchors[key] ?: return
+        owners.remove(owner)
+        val remaining = owners.values.lastOrNull()
+        if (remaining == null) {
+            anchors.remove(key)
             bounds.remove(key)
         } else {
-            bounds[key] = rect
+            bounds[key] = remaining.rect
         }
     }
 
-    fun remove(key: Any) {
-        bounds.remove(key)
-        scrollers.remove(key)
-    }
-
-    fun registerScroller(key: Any, scroller: suspend () -> Unit) {
-        scrollers[key] = scroller
-    }
-
     suspend fun bringIntoView(key: Any) {
-        scrollers[key]?.invoke()
+        anchors[key]?.values?.lastOrNull()?.scroller?.invoke()
     }
+
+    private class Anchor(val rect: Rect, val scroller: suspend () -> Unit)
 }
 
 private data class TourAnchorElement(private val key: Any) : ModifierNodeElement<TourAnchorNode>() {
@@ -83,16 +95,15 @@ private class TourAnchorNode(private var key: Any) :
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
         val current = currentValueOf(LocalTourStateProvider)?.anchors
         if (current !== registry) {
-            registry?.remove(key)
+            registry?.remove(key, this)
             registry = current
         }
         current ?: return
-        current.update(key, coordinates.boundsOnScreen())
-        current.registerScroller(key) { if (isAttached) bringIntoView() }
+        current.update(key, this, coordinates.boundsOnScreen()) { if (isAttached) bringIntoView() }
     }
 
     override fun onDetach() {
-        registry?.remove(key)
+        registry?.remove(key, this)
         registry = null
     }
 
@@ -100,7 +111,7 @@ private class TourAnchorNode(private var key: Any) :
         if (newKey == key) {
             return
         }
-        registry?.remove(key)
+        registry?.remove(key, this)
         key = newKey
     }
 }
