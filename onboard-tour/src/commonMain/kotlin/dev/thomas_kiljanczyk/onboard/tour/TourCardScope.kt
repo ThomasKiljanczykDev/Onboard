@@ -23,9 +23,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 
 /** What a tour card can read and do. [TourHost] provides it to its `card` slot. */
@@ -65,49 +67,61 @@ public interface TourCardScope {
 public fun TourCardScope.TourCard(modifier: Modifier = Modifier) {
     ElevatedCard(modifier) {
         Column(Modifier.padding(20.dp)) {
-            Column(
-                Modifier
+            CardText(
+                step = step,
+                modifier = Modifier
                     .weight(1f, fill = false)
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
-            ) {
-                Box(Modifier.semantics { heading() }) {
-                    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) {
-                        ProvideTextStyle(MaterialTheme.typography.titleMedium) { step.title() }
-                    }
-                }
-                Spacer(Modifier.height(8.dp))
-                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant) {
-                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) { step.body() }
-                }
-            }
+            )
             Spacer(Modifier.height(16.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+            CardControls(Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@Composable
+private fun CardText(step: TourStep, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        Box(Modifier.semantics { heading() }) {
+            ProvideText(MaterialTheme.typography.titleMedium, MaterialTheme.colorScheme.onSurface, step.title)
+        }
+        Spacer(Modifier.height(8.dp))
+        ProvideText(MaterialTheme.typography.bodyMedium, MaterialTheme.colorScheme.onSurfaceVariant, step.body)
+    }
+}
+
+@Composable
+private fun TourCardScope.CardControls(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Text(
+            text = strings.stepCounter(stepIndex + 1, stepCount),
+            modifier = Modifier.testTag(TourTestTags.STEP_COUNTER),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = ::skip, modifier = Modifier.testTag(TourTestTags.SKIP)) {
+                Text(strings.skip)
+            }
+            Spacer(Modifier.width(8.dp))
+            Button(
+                onClick = ::next,
+                modifier = Modifier
+                    .testTag(TourTestTags.NEXT)
+                    .initialFocus()
             ) {
-                Text(
-                    text = strings.stepCounter(stepIndex + 1, stepCount),
-                    modifier = Modifier.testTag(TourTestTags.STEP_COUNTER),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextButton(onClick = ::skip, modifier = Modifier.testTag(TourTestTags.SKIP)) {
-                        Text(strings.skip)
-                    }
-                    Spacer(Modifier.width(8.dp))
-                    Button(
-                        onClick = ::next,
-                        modifier = Modifier
-                            .testTag(TourTestTags.NEXT)
-                            .initialFocus()
-                    ) {
-                        Text(if (isLastStep) strings.done else strings.next)
-                    }
-                }
+                Text(if (isLastStep) strings.done else strings.next)
             }
         }
     }
+}
+
+@Composable
+private fun ProvideText(style: TextStyle, color: Color, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalContentColor provides color) { ProvideTextStyle(style, content) }
 }

@@ -37,6 +37,8 @@ internal class TourAnchorRegistry {
 
     operator fun get(key: Any): Rect? = bounds[key]
 
+    operator fun contains(key: Any): Boolean = key in bounds
+
     fun update(key: Any, rect: Rect) {
         // An attached but unmeasured element would put the spotlight in the top-left corner.
         if (rect.width <= 0f || rect.height <= 0f) {
