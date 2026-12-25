@@ -36,6 +36,11 @@ Read it before you change either.
   The delay covers navigation and first layout.
   A step whose anchors are only partly laid out after the delay shows with those that are.
   `keepWhenAnchorMissing` opts out of the skip.
+- **The scrim stays up between steps.**
+  While a step waits for its anchor, the host keeps the content dimmed and blocked, and hides the spotlight and card.
+  Back and Escape still skip the tour.
+  Before the first step of a run is ready, nothing is dimmed or blocked,
+  so a tour whose anchors are all missing never shows.
 - **A popup target uses `anchorInPopup` and `tourSpotlight`.**
   A popup is a separate window above the scrim, so the host cannot cut a hole for it.
   The step fills the target instead, and the card avoids the anchor.

@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -66,6 +67,9 @@ import kotlinx.coroutines.delay
  * - dims [content] and cuts a spotlight around the step's anchor,
  * - takes pointer input, keyboard focus and accessibility focus away from [content],
  * - finishes the tour early on system Back or Escape.
+ *
+ * While a later step waits for its anchor, the host keeps [content] dimmed and blocked, and hides the spotlight
+ * and the card. It does not dim [content] before the first step of a run is ready to show.
  *
  * @param onFinish called when the tour ends. `completed` is `false` when the user skipped it.
  * @param scrimColor the color that dims [content].
@@ -148,11 +152,13 @@ private fun TourOverlay(
     }
     // A single missing anchor with keepWhenAnchorMissing shows the centered card at once, as it would after waiting.
     val waitForAll = !step.keepWhenAnchorMissing || step.anchors.size > 1
-    if (anchorMissing && !settled && waitForAll) {
-        return
-    }
+    val ready = !anchorMissing || settled || !waitForAll
 
     var visible by remember { mutableStateOf(false) }
+    // Once up, the overlay stays composed while later steps wait, so the scrim does not flash.
+    if (!ready && !visible) {
+        return
+    }
     LaunchedEffect(Unit) { visible = true }
 
     AnimatedVisibility(
@@ -163,6 +169,7 @@ private fun TourOverlay(
         TourOverlayContent(
             state = state,
             step = step,
+            ready = ready,
             anchorBounds = anchorBounds,
             scrimColor = scrimColor,
             strings = strings,
@@ -175,6 +182,7 @@ private fun TourOverlay(
 private fun TourOverlayContent(
     state: TourState,
     step: TourStep,
+    ready: Boolean,
     anchorBounds: List<Rect>,
     scrimColor: Color,
     strings: TourStrings,
@@ -182,15 +190,25 @@ private fun TourOverlayContent(
 ) {
     // Keyed on presence rather than on the bounds, so the scroll it causes does not restart it.
     val presentAnchors = step.anchors.filter { state.anchors[it] != null }
-    LaunchedEffect(step, presentAnchors) {
-        presentAnchors.forEach { state.anchors.bringIntoView(it) }
+    LaunchedEffect(step, ready, presentAnchors) {
+        if (ready) {
+            presentAnchors.forEach { state.anchors.bringIntoView(it) }
+        }
     }
 
     val focusRequester = remember { FocusRequester() }
     val scope = remember(step, state.currentIndex, state.steps.size, strings) {
         HostTourCardScope(state, step, state.currentIndex, state.steps.size, strings, focusRequester)
     }
-    LaunchedEffect(step) { focusRequester.requestFocus(FocusDirection.Enter) }
+    // Without the card, something in the overlay has to hold focus for Escape to reach it.
+    val waitingFocusRequester = remember { FocusRequester() }
+    LaunchedEffect(step, ready) {
+        if (ready) {
+            focusRequester.requestFocus(FocusDirection.Enter)
+        } else {
+            waitingFocusRequester.requestFocus()
+        }
+    }
 
     val density = LocalDensity.current
     val spotlightPadding = with(density) { TourDefaults.SpotlightPadding.toPx() }
@@ -222,12 +240,14 @@ private fun TourOverlayContent(
             }
             .semantics {
                 isTraversalGroup = true
-                paneTitle = strings.stepAnnouncement(scope.stepIndex + 1, scope.stepCount)
+                if (ready) {
+                    paneTitle = strings.stepAnnouncement(scope.stepIndex + 1, scope.stepCount)
+                }
             }
     ) {
         // Not on the parent: consuming there cancels the card's scroll before it passes touch slop.
         Canvas(Modifier.fillMaxSize().consumeAllPointerInput(key = step)) {
-            val cutouts = if (step.anchorInPopup) emptyList() else localAnchors
+            val cutouts = if (!ready || step.anchorInPopup) emptyList() else localAnchors
             // Non-zero fill unions overlapping spotlights; even-odd would dim where they overlap.
             val spotlights = Path().apply {
                 cutouts.forEach {
@@ -240,6 +260,11 @@ private fun TourOverlayContent(
                 }
             }
             clipPath(spotlights, ClipOp.Difference) { drawRect(scrimColor) }
+        }
+
+        if (!ready) {
+            Box(Modifier.focusRequester(waitingFocusRequester).focusable())
+            return@Box
         }
 
         val cardMaxWidth = with(density) { TourDefaults.CardMaxWidth.roundToPx() }
