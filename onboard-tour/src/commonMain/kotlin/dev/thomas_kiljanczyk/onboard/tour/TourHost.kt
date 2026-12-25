@@ -28,7 +28,8 @@ import androidx.navigationevent.compose.rememberNavigationEventState
  * While a later step waits for its anchor, the host keeps [content] dimmed and blocked, and hides the spotlight
  * and the card. It does not dim [content] before the first step of a run is ready to show.
  *
- * @param onFinish called when the tour ends. `completed` is `false` when the user skipped it.
+ * @param onFinish called when the tour ends. `completed` is `false` when the user skipped it,
+ *   or when [TourState.steps] no longer reach the current step.
  * @param scrimColor the color that dims [content].
  * @param strings the text of the default card and the screen reader announcement.
  * @param card the card for the current step. Call [TourCard] for the default card.
@@ -47,6 +48,9 @@ public fun TourHost(
     SideEffect { state.onFinish = { currentOnFinish(it) } }
 
     val step = state.currentStep
+
+    val isPastLastStep = state.isPastLastStep
+    LaunchedEffect(state, isPastLastStep) { state.endIfPastLastStep() }
 
     // Runs once the step is current, so the anchor gets a layout pass before the overlay looks for it.
     LaunchedEffect(step) { step?.onEnter?.invoke() }

@@ -21,7 +21,13 @@ import androidx.compose.runtime.staticCompositionLocalOf
 @Stable
 public class TourState(steps: List<TourStep> = emptyList()) {
 
-    /** The tour. Replacing it keeps [currentIndex]. */
+    /**
+     * The tour. Replacing it keeps [currentIndex].
+     *
+     * If the new list is too short to hold the current step, [TourHost] ends the tour as not completed.
+     * An empty list only hides the tour, which shows again when the steps arrive.
+     * The same applies to a step index restored after process death.
+     */
     public var steps: List<TourStep> by mutableStateOf(steps)
 
     /** Index into [steps] of the current step, or -1 when the tour is not running. */
@@ -59,6 +65,14 @@ public class TourState(steps: List<TourStep> = emptyList()) {
     /** Finishes the tour early. */
     public fun skip() {
         if (isRunning) {
+            finish(completed = false)
+        }
+    }
+
+    internal val isPastLastStep: Boolean get() = steps.isNotEmpty() && currentIndex > steps.lastIndex
+
+    internal fun endIfPastLastStep() {
+        if (isPastLastStep) {
             finish(completed = false)
         }
     }

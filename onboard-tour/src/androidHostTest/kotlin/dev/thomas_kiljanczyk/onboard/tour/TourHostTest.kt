@@ -46,6 +46,7 @@ import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -164,6 +165,65 @@ class TourHostTest {
         composeTestRule.onNodeWithText("Done").performClick()
         assertThat(state.isRunning).isFalse()
         assertThat(finishes).containsExactly(true)
+    }
+
+    @Test
+    fun `dropping the current step finishes as not completed`() {
+        val state = running(step(A), step(B), index = 1)
+        setContent(state) { Anchor(B) }
+
+        state.steps = listOf(step(A))
+        composeTestRule.waitForIdle()
+
+        assertThat(state.currentIndex).isEqualTo(-1)
+        assertThat(finishes).containsExactly(false)
+    }
+
+    @Test
+    fun `a restored index past the last step finishes as not completed`() {
+        var steps = listOf(step(A), step(B))
+        lateinit var state: TourState
+        val restoration = StateRestorationTester(composeTestRule)
+        restoration.setContent {
+            state = rememberTourState(steps)
+            MaterialTheme {
+                TourHost(state = state, onFinish = { finishes += it }) { Anchor(B) }
+            }
+        }
+        composeTestRule.runOnIdle { state.start(1) }
+        composeTestRule.waitForIdle()
+
+        steps = listOf(step(A))
+        restoration.emulateSavedInstanceStateRestore()
+        composeTestRule.waitForIdle()
+
+        assertThat(state.currentIndex).isEqualTo(-1)
+        assertThat(finishes).containsExactly(false)
+    }
+
+    @Test
+    fun `a tour resumes when steps that were cleared arrive again`() {
+        val all = listOf(step(A), step(B))
+        val state = TourState(all).apply { start(1) }
+        setContent(state) { Anchor(B) }
+
+        state.steps = emptyList()
+        composeTestRule.waitForIdle()
+        state.steps = all
+
+        composeTestRule.onNodeWithText("Title $B").assertIsDisplayed()
+        assertThat(finishes).isEmpty()
+    }
+
+    @Test
+    fun `replacing the steps of a stopped tour reports nothing`() {
+        val state = TourState(listOf(step(A), step(B)))
+        setContent(state) { Anchor(A) }
+
+        state.steps = listOf(step(A))
+        composeTestRule.waitForIdle()
+
+        assertThat(finishes).isEmpty()
     }
 
     @Test

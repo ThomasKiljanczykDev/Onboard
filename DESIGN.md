@@ -25,6 +25,10 @@ Read it before you change either.
   Steps hold composable lambdas, so they are never saved: the app passes them again after process death.
 - **Title and body are composable slots.**
   The app decides how text is styled, formatted, and localized.
+- **Steps that no longer reach the current index end the tour as not completed.**
+  This covers replaced steps and a restored index, so `currentIndex` returns to -1 and `onFinish` runs.
+  The host ends it, because a `TourState` without a host has no `onFinish`.
+  An empty list is the exception: it reads as steps that are not there yet, and the tour waits for them.
 - **The host provides `LocalTourState`.**
   Screens read the current step from it, for example to hold a menu open.
   The library has no per-container expansion API.
