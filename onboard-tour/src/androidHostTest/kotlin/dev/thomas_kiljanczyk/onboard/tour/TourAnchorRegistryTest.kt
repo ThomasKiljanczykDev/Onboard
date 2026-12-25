@@ -1,6 +1,7 @@
 package dev.thomas_kiljanczyk.onboard.tour
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -66,6 +67,31 @@ class TourAnchorRegistryTest {
     }
 
     @Test
+    fun `a shared key keeps the bounds of the element that stays`() {
+        var outgoing by mutableStateOf(true)
+        composeTestRule.setContent {
+            CompositionLocalProvider(LocalTourStateProvider provides state) {
+                Row {
+                    Box(Modifier.size(ANCHOR_SIZE * 2)) {
+                        Box(Modifier.size(ANCHOR_SIZE).tourAnchor(A))
+                    }
+                    Box(Modifier.size(ANCHOR_SIZE * 2)) {
+                        if (outgoing) {
+                            Box(Modifier.size(ANCHOR_SIZE * 2).tourAnchor(A))
+                        }
+                    }
+                }
+            }
+        }
+
+        outgoing = false
+        composeTestRule.waitForIdle()
+
+        val sizePx = with(composeTestRule.density) { ANCHOR_SIZE.toPx() }
+        assertThat(registry[A]?.width).isEqualTo(sizePx)
+    }
+
+    @Test
     fun `a zero-size anchor is treated as absent`() {
         setAnchor({ A }, size = { 0.dp })
 
@@ -98,8 +124,8 @@ class TourAnchorRegistryTest {
 
     @Test
     fun `updating with an empty rect removes the bounds`() {
-        registry.update(A, Rect(0f, 0f, 10f, 10f))
-        registry.update(A, Rect.Zero)
+        registry.update(A, B, Rect(0f, 0f, 10f, 10f))
+        registry.update(A, B, Rect.Zero)
 
         assertThat(registry[A]).isNull()
     }
