@@ -56,6 +56,19 @@ class IntroCarouselTest {
     }
 
     @Test
+    fun `a second Next before the pager is halfway pages one further`() {
+        setCarousel()
+        composeTestRule.mainClock.autoAdvance = false
+
+        composeTestRule.onNodeWithText("Next").performClick()
+        composeTestRule.mainClock.advanceTimeByFrame()
+        composeTestRule.onNodeWithText("Next").performClick()
+        composeTestRule.mainClock.autoAdvance = true
+
+        composeTestRule.onNodeWithText("Title 2").assertIsDisplayed()
+    }
+
+    @Test
     fun `Back is disabled on the first page only`() {
         setCarousel()
         composeTestRule.onNodeWithText("Back").assertIsNotEnabled()

@@ -16,7 +16,7 @@ internal class PageNavigator(private val pagerState: PagerState, private val cor
     fun next() = scrollBy(1)
 
     private fun scrollBy(pages: Int) {
-        coroutineScope.launch { pagerState.animateScrollToPage(pagerState.currentPage + pages) }
+        coroutineScope.launch { pagerState.animateScrollToPage(pagerState.targetPage + pages) }
     }
 }
 
