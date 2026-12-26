@@ -51,6 +51,10 @@ Read it before you change either.
 - **The card keeps its anchor uncovered when it can.**
   `Auto` tries below, above, right, then left of the anchor.
   `Top` and `Bottom` are preferences: a pinned card that would cover the anchor uses the `Auto` placement if that one is clear.
+- **The card shrinks to stay off its anchor.**
+  A card that does not fit beside the anchor is measured with the taller of the heights above and below it,
+  and scrolls. Below 200dp it gets the whole height and covers the anchor, because the card would be unusable.
+  A custom card therefore has to scroll its text.
 - **The card is a slot.**
   `TourCard` is the Material 3 default. `TourCardScope` gives a custom card everything the default uses.
 

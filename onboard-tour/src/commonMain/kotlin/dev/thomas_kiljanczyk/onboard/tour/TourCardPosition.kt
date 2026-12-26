@@ -32,6 +32,34 @@ public value class TourCardPosition private constructor(private val value: Int) 
 internal object TourCardPlacement {
 
     /**
+     * The height to measure the card with, so that [offsetFor] can keep it off the anchor.
+     * That is the whole content height when the card fits beside the anchor, otherwise the taller of the spaces
+     * above and below it. When both are less than [minHeight], the card gets the whole height and covers the anchor.
+     */
+    @Suppress("LongParameterList") // Plain numbers keep the rules testable without a Compose rule.
+    fun maxHeightFor(
+        anchor: Rect?,
+        cardWidth: Float,
+        containerWidth: Float,
+        containerHeight: Float,
+        minHeight: Float,
+        insetLeft: Float = 0f,
+        insetTop: Float = 0f,
+        insetRight: Float = 0f,
+        insetBottom: Float = 0f,
+        gap: Float = 0f
+    ): Float {
+        val contentHeight = max(0f, containerHeight - insetTop - insetBottom)
+        if (anchor == null) {
+            return contentHeight
+        }
+        val fitsBeside = anchor.right + gap + cardWidth <= containerWidth - insetRight ||
+            anchor.left - gap - cardWidth >= insetLeft
+        val clearHeight = max(anchor.top - gap - insetTop, containerHeight - insetBottom - anchor.bottom - gap)
+        return if (fitsBeside || clearHeight < minHeight) contentHeight else min(clearHeight, contentHeight)
+    }
+
+    /**
      * Prefers below the anchor, then above, centered horizontally on it, then right and left, centered vertically.
      * A card that fits on no side is clamped into the content area over the anchor.
      */

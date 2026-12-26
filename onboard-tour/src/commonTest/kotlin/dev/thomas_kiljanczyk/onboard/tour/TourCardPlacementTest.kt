@@ -31,6 +31,49 @@ class TourCardPlacementTest {
         position = position
     )
 
+    private fun maxHeight(anchor: Rect?) = TourCardPlacement.maxHeightFor(
+        anchor = anchor,
+        cardWidth = cardWidth,
+        containerWidth = containerWidth,
+        containerHeight = containerHeight,
+        minHeight = 200f,
+        insetTop = 50f,
+        insetBottom = 100f,
+        gap = 16f
+    )
+
+    @Test
+    fun aCardWithoutAnAnchorGetsTheContentHeight() {
+        assertEquals(1850f, maxHeight(anchor = null))
+    }
+
+    @Test
+    fun aCardThatFitsBesideTheAnchorGetsTheContentHeight() {
+        assertEquals(1850f, maxHeight(Rect(Offset(0f, 500f), Size(300f, 1000f))))
+        assertEquals(1850f, maxHeight(Rect(Offset(700f, 500f), Size(300f, 1000f))))
+    }
+
+    @Test
+    fun aWideAnchorLimitsTheCardToTheSpaceAboveIt() {
+        val anchor = Rect(Offset(0f, 1200f), Size(1000f, 500f))
+
+        assertEquals(1200f - 16f - 50f, maxHeight(anchor))
+    }
+
+    @Test
+    fun aWideAnchorLimitsTheCardToTheSpaceBelowIt() {
+        val anchor = Rect(Offset(0f, 200f), Size(1000f, 500f))
+
+        assertEquals(containerHeight - 100f - 700f - 16f, maxHeight(anchor))
+    }
+
+    @Test
+    fun aCardKeepsTheContentHeightWhenTheClearSpaceIsTooSmall() {
+        val anchor = Rect(Offset(0f, 200f), Size(1000f, 1600f))
+
+        assertEquals(1850f, maxHeight(anchor))
+    }
+
     @Test
     fun anchorNearTheTopPlacesTheCardBelowIt() {
         val anchor = Rect(Offset(400f, 100f), Size(200f, 100f))
