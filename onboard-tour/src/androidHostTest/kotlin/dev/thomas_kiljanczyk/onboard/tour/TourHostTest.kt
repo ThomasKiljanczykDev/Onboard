@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -33,6 +34,7 @@ import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -120,6 +122,36 @@ class TourHostTest {
     }
 
     private fun running(vararg steps: TourStep, index: Int = 0) = TourState(steps.toList()).apply { start(index) }
+
+    @Test
+    fun `a long card shrinks to stay off a popup that expands upward`() {
+        assertLongCardStaysClear(Alignment.BottomCenter, TourCardPosition.Top)
+    }
+
+    @Test
+    fun `a long card shrinks to stay off an anchor near the top`() {
+        assertLongCardStaysClear(Alignment.TopCenter, TourCardPosition.Auto)
+    }
+
+    private fun assertLongCardStaysClear(alignment: Alignment, position: TourCardPosition) {
+        val longStep = TourStep(
+            key = A,
+            anchor = A,
+            cardPosition = position,
+            title = { Text("Title") },
+            body = { Column { repeat(100) { Text("Body") } } }
+        )
+        setContent(running(longStep)) {
+            Box(Modifier.fillMaxSize()) {
+                Box(Modifier.align(alignment).fillMaxWidth().height(200.dp).testTag(BEHIND).tourAnchor(A))
+            }
+        }
+
+        val card = composeTestRule.onNodeWithTag(TourTestTags.CARD).getBoundsInRoot()
+        val anchor = composeTestRule.onNodeWithTag(BEHIND, useUnmergedTree = true).getBoundsInRoot()
+        assertThat(card.bottom <= anchor.top || card.top >= anchor.bottom).isTrue()
+        composeTestRule.onNodeWithTag(TourTestTags.NEXT).assertIsDisplayed()
+    }
 
     @Test
     fun `a state that is not running shows only the content`() {

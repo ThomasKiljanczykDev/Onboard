@@ -44,14 +44,25 @@ internal fun TourCardLayout(
         },
         modifier = modifier
     ) { measurables, constraints ->
-        val cardConstraints = Constraints(
-            maxWidth = (constraints.maxWidth - insetLeft - insetRight).toInt()
-                .coerceIn(0, TourDefaults.CardMaxWidth.roundToPx()),
-            maxHeight = (constraints.maxHeight - insetTop - insetBottom).toInt().coerceAtLeast(0)
+        val anchor = anchors.union()
+        val gap = TourDefaults.CardGap.toPx()
+        val maxWidth = (constraints.maxWidth - insetLeft - insetRight).toInt()
+            .coerceIn(0, TourDefaults.CardMaxWidth.roundToPx())
+        val maxHeight = TourCardPlacement.maxHeightFor(
+            anchor = anchor,
+            cardWidth = maxWidth.toFloat(),
+            containerWidth = constraints.maxWidth.toFloat(),
+            containerHeight = constraints.maxHeight.toFloat(),
+            minHeight = CARD_MIN_HEIGHT.toPx(),
+            insetLeft = insetLeft,
+            insetTop = insetTop,
+            insetRight = insetRight,
+            insetBottom = insetBottom,
+            gap = gap
         )
-        val placeable = measurables.first().measure(cardConstraints)
+        val placeable = measurables.first().measure(Constraints(maxWidth = maxWidth, maxHeight = maxHeight.toInt()))
         val (x, y) = TourCardPlacement.offsetFor(
-            anchor = anchors.union(),
+            anchor = anchor,
             cardWidth = placeable.width.toFloat(),
             cardHeight = placeable.height.toFloat(),
             containerWidth = constraints.maxWidth.toFloat(),
@@ -60,7 +71,7 @@ internal fun TourCardLayout(
             insetTop = insetTop,
             insetRight = insetRight,
             insetBottom = insetBottom,
-            gap = TourDefaults.CardGap.toPx(),
+            gap = gap,
             position = position
         )
         layout(constraints.maxWidth, constraints.maxHeight) {
@@ -79,3 +90,6 @@ private fun List<Rect>.union(): Rect? = reduceOrNull { acc, rect ->
 }
 
 private val CARD_HORIZONTAL_MARGIN: Dp = 16.dp
+
+// The buttons of TourCard and a few lines of scrolling text at a large font scale.
+private val CARD_MIN_HEIGHT: Dp = 200.dp

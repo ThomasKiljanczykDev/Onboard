@@ -33,6 +33,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
  * @param scrimColor the color that dims [content].
  * @param strings the text of the default card and the screen reader announcement.
  * @param card the card for the current step. Call [TourCard] for the default card.
+ * The card gets less than the full height when that keeps it off the anchor, so a custom card must scroll its text.
  */
 @Composable
 public fun TourHost(
